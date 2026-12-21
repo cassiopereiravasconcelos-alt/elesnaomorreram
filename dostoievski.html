@@ -110,6 +110,36 @@
   }
   #enterBtn:active{transform:scale(.97)}
   #gateError{color:#E08A8A; font-size:13.5px; margin-top:10px; min-height:18px}
+  /* ---------- teste gratis (sem chave) ---------- */
+  #testBtn{
+    width:100%; margin-top:24px; cursor:pointer;
+    background:var(--gold); color:#141310; border:none; border-radius:12px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;
+    padding:15px 18px;
+  }
+  #testBtn:active{transform:scale(.98)}
+  #gate .test-note{margin-top:9px; font-size:13px; color:var(--muted); text-align:center; line-height:1.5}
+  #testBar{
+    flex:none; padding:8px 16px; border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.4px;
+    text-transform:uppercase; color:var(--gold); background:var(--bg2);
+  }
+  .test-end{
+    align-self:stretch; max-width:100%;
+    background:var(--bg2); border:1px solid var(--gold-dim); border-radius:14px;
+    padding:16px 18px; font-size:15.5px; line-height:1.65; white-space:pre-wrap; word-wrap:break-word;
+  }
+  .test-end .name{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .test-end a{
+    display:block; margin-top:14px; text-align:center;
+    background:var(--gold); color:#141310; text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    padding:13px 18px; border-radius:12px;
+  }
+  .test-end a:active{transform:scale(.98)}
   #gate .buy{
     margin-top:14px; font-size:13.5px; color:var(--muted); line-height:1.55;
   }
@@ -230,6 +260,9 @@
     </p>
     <div class="frase" id="fraseText">“O sofrimento é o preço que se paga pela consciência.”</div>
 
+    <button id="testBtn" type="button">Experimente agora: 3 perguntas grátis</button>
+    <p class="test-note" id="testNote">Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.</p>
+
     <label for="keyInput" id="keyLabel">Sua chave de acesso</label>
     <div class="keyrow">
       <input id="keyInput" type="text" placeholder="Ex.: FD8K2" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -247,6 +280,7 @@
 
   <!-- ======= COM CHAVE: conversa ======= -->
   <section id="chat" class="hidden">
+    <div id="testBar" class="hidden">Pergunta 1 de 3</div>
     <div id="messages"></div>
     <div id="startersBox">
       <div class="teaser-title" id="startTitle">Comece por uma pergunta</div>
@@ -267,6 +301,8 @@
 const CONFIG = {
   // Endpoint do Worker (Cloudflare). Trocar quando o Worker for publicado.
   endpoint: 'https://agente.elesnaomorreram.com.br/chat',
+  // Checkout Kirvano do volume Crime e Castigo (botao do fim do teste gratis).
+  checkoutUrl: 'https://pay.kirvano.com/aa9ca33a-65ef-4a05-9924-572ee311b126',
   storageKey: 'enm_chave_dostoievski',
   langStorageKey: 'enm_idioma_dostoievski',
   authorName: 'Dostoiévski'
@@ -280,6 +316,12 @@ const I18N = {
     live: 'Conversa ativa',
     intro: 'Eu escrevi <strong>Crime e Castigo</strong> para mostrar o que acontece quando um homem acredita estar acima do bem e do mal. Agora você pode me perguntar sobre isso: sobre Raskólnikov, Sônia, a culpa, a redenção, e eu respondo como quem criou cada um deles.',
     frase: '“O sofrimento é o preço que se paga pela consciência.”',
+    testBtn: 'Experimente agora: 3 perguntas grátis',
+    testNote: 'Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.',
+    testLive: 'Teste grátis',
+    testCounter: 'Pergunta {n} de 3',
+    testEnd: 'Você perguntou três vezes, e eu respondi como respondo a quem lê o meu livro: sem pressa e sem mentira. Mas três perguntas são só a porta. Dentro da casa há o Raskólnikov inteiro, a Sônia, o Porfírio, a culpa e a redenção. E a conversa completa não tem limite de perguntas. Quem tem a chave volta quando quer e pergunta o que quiser. Eu estarei aqui, como sempre estive: dentro do livro, esperando.',
+    fullBtn: 'Quero a conversa completa',
     keyLabel: 'Sua chave de acesso',
     enter: 'Entrar',
     buy: 'A chave acompanha o volume <em>Crime e Castigo</em> do projeto Eles Não Morreram. Ainda não tem a sua? <a href="https://elesnaomorreram.com.br">Conheça o projeto</a>.',
@@ -307,6 +349,12 @@ const I18N = {
     live: 'Conversación activa',
     intro: 'Escribí <strong>Crimen y castigo</strong> para mostrar lo que ocurre cuando un hombre cree estar por encima del bien y del mal. Ahora puedes preguntarme sobre eso: sobre Raskólnikov, Sonia, la culpa, la redención, y respondo como quien creó a cada uno de ellos.',
     frase: '“El sufrimiento es el precio que se paga por la conciencia.”',
+    testBtn: 'Pruébalo ahora: 3 preguntas gratis',
+    testNote: 'Sin clave y sin registro. La conversación completa, sin límite, es de quien tiene la clave.',
+    testLive: 'Prueba gratis',
+    testCounter: 'Pregunta {n} de 3',
+    testEnd: 'Preguntaste tres veces, y respondí como respondo a quien lee mi libro: sin prisa y sin mentira. Pero tres preguntas son solo la puerta. Dentro de la casa está Raskólnikov entero, Sonia, Porfirio, la culpa y la redención. Y la conversación completa no tiene límite de preguntas. Quien tiene la clave vuelve cuando quiere y pregunta lo que quiere. Yo estaré aquí, como siempre estuve: dentro del libro, esperando.',
+    fullBtn: 'Quiero la conversación completa',
     keyLabel: 'Tu clave de acceso',
     enter: 'Entrar',
     buy: 'La clave acompaña el volumen <em>Crimen y castigo</em> del proyecto Eles Não Morreram. ¿Aún no tienes la tuya? <a href="https://elesnaomorreram.com.br">Conoce el proyecto</a>.',
@@ -338,6 +386,8 @@ const gate = $('gate'), chatBox = $('chat'), composer = $('composer');
 const messagesEl = $('messages'), msgInput = $('msgInput'), sendBtn = $('sendBtn');
 const chatHistory = []; // {role: 'user'|'assistant', content: string}
 let sending = false;
+let mode = 'key'; // 'key' (comprador, sem limite) ou 'test' (teste gratis, 3 perguntas)
+let testAsked = 0; // perguntas ja respondidas no modo teste
 
 /* ---------- starters ---------- */
 function renderStarters(container, clickable) {
@@ -364,9 +414,12 @@ function applyLang(lang) {
   document.documentElement.lang = LANG === 'es' ? 'es' : 'pt-BR';
   document.title = d.pageTitle;
   $('bookLine').textContent = d.bookLine;
-  $('liveBadge').textContent = d.live;
+  $('liveBadge').textContent = mode === 'test' ? d.testLive : d.live;
   $('introText').innerHTML = d.intro;
   $('fraseText').textContent = d.frase;
+  $('testBtn').textContent = d.testBtn;
+  $('testNote').textContent = d.testNote;
+  if (mode === 'test') updateTestBar();
   $('keyLabel').textContent = d.keyLabel;
   $('enterBtn').textContent = d.enter;
   $('buyText').innerHTML = d.buy;
@@ -409,22 +462,42 @@ function tryEnter() {
   const key = $('keyInput').value.trim().toUpperCase();
   if (!key) { $('gateError').textContent = t().errEmptyKey; return; }
   $('gateError').textContent = '';
+  mode = 'key';
   setKey(key);
   openChat();
 }
 
 /* ---------- conversa ---------- */
+function updateTestBar() {
+  const bar = $('testBar');
+  if (mode !== 'test') { bar.classList.add('hidden'); return; }
+  bar.textContent = t().testCounter.replace('{n}', Math.min(testAsked + 1, 3));
+  bar.classList.remove('hidden');
+}
+function startTest() {
+  mode = 'test';
+  testAsked = 0;
+  openChat();
+}
+$('testBtn').addEventListener('click', startTest);
+
 function openChat() {
   gate.classList.add('hidden');
   chatBox.classList.remove('hidden');
   composer.classList.remove('hidden');
   $('pageFooter').classList.add('hidden');
+  $('liveBadge').textContent = mode === 'test' ? t().testLive : t().live;
   $('liveBadge').style.display = 'block';
+  updateTestBar();
   if (chatHistory.length === 0) addMessage('assistant', t().greeting);
   msgInput.focus();
 }
 function backToGate(msg) {
   clearKey();
+  mode = 'key';
+  testAsked = 0;
+  msgInput.disabled = false;
+  $('testBar').classList.add('hidden');
   chatBox.classList.add('hidden');
   composer.classList.add('hidden');
   gate.classList.remove('hidden');
@@ -456,15 +529,44 @@ msgInput.addEventListener('input', () => {
   msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
 });
 
+/* ---------- fim do teste gratis ---------- */
+function endTest() {
+  $('startersBox').classList.add('hidden');
+  $('testBar').classList.add('hidden');
+  msgInput.disabled = true;
+  sendBtn.disabled = true;
+  const card = document.createElement('div');
+  card.className = 'test-end';
+  const n = document.createElement('span');
+  n.className = 'name'; n.textContent = CONFIG.authorName;
+  card.appendChild(n);
+  card.appendChild(document.createTextNode(t().testEnd));
+  const a = document.createElement('a');
+  a.href = CONFIG.checkoutUrl;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = t().fullBtn;
+  card.appendChild(a);
+  messagesEl.appendChild(card);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
 async function sendCurrent() {
   const text = msgInput.value.trim();
   if (!text || sending) return;
-  const key = getKey();
-  if (!key) { backToGate(t().errNoKey); return; }
+  const isTest = mode === 'test';
+  let payload;
+  if (isTest) {
+    payload = { modo: 'teste', mensagens: chatHistory, idioma: LANG };
+  } else {
+    const key = getKey();
+    if (!key) { backToGate(t().errNoKey); return; }
+    payload = { chave: key, mensagens: chatHistory, idioma: LANG };
+  }
 
   sending = true; sendBtn.disabled = true;
   addMessage('user', text);
   chatHistory.push({ role: 'user', content: text });
+  payload.mensagens = chatHistory;
   msgInput.value = ''; msgInput.style.height = 'auto';
   $('startersBox').classList.add('hidden');
   const typing = addMessage('assistant', t().typing, 'typing');
@@ -473,10 +575,15 @@ async function sendCurrent() {
     const resp = await fetch(CONFIG.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chave: key, mensagens: chatHistory, idioma: LANG })
+      body: JSON.stringify(payload)
     });
     const data = await resp.json().catch(() => ({}));
     typing.remove();
+    if (resp.status === 403 && isTest) {
+      chatHistory.pop();
+      endTest();
+      return;
+    }
     if (resp.status === 401) {
       chatHistory.pop();
       backToGate(t().errBadKey);
@@ -490,19 +597,25 @@ async function sendCurrent() {
     if (!resp.ok || !data.resposta) throw new Error('resposta invalida');
     addMessage('assistant', data.resposta);
     chatHistory.push({ role: 'assistant', content: data.resposta });
+    if (isTest) {
+      testAsked++;
+      if (testAsked >= 3) { endTest(); return; }
+      updateTestBar();
+    }
   } catch (err) {
     typing.remove();
     chatHistory.pop();
     addMessage('assistant', t().failMsg);
   } finally {
-    sending = false; sendBtn.disabled = false;
-    msgInput.focus();
+    sending = false; sendBtn.disabled = msgInput.disabled;
+    if (!msgInput.disabled) msgInput.focus();
   }
 }
 
 /* ---------- inicio ---------- */
 applyLang(LANG);
 if (getKey()) openChat();
+else if (new URLSearchParams(location.search).get('teste') === '1') startTest();
 </script>
 </body>
 </html>
