@@ -27,30 +27,35 @@
   }
   /* ---------- cabecalho ---------- */
   header{
-    display:flex; align-items:center; gap:14px;
-    padding:16px 20px 14px;
+    display:flex; flex-direction:column; gap:10px;
+    padding:12px 16px 10px;
     border-bottom:1px solid var(--line);
     background:linear-gradient(180deg,#101012, var(--bg));
     flex:none;
   }
+  .hrow{display:flex; align-items:center; gap:12px; min-width:0}
   header img{
-    width:58px; height:58px; border-radius:50%;
+    width:52px; height:52px; border-radius:50%;
     object-fit:cover; object-position:top;
     border:2px solid var(--gold);
     flex:none;
   }
-  header .who{min-width:0}
+  header .who{min-width:0; flex:1}
   header h1{
     font-family:'Space Grotesk',sans-serif;
-    font-size:21px; font-weight:700; letter-spacing:.2px; line-height:1.15;
+    font-size:clamp(18px, 5.4vw, 21px); font-weight:700; letter-spacing:.2px; line-height:1.15;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   header h1 span{color:var(--gold)}
   header p{
     font-family:'JetBrains Mono',monospace;
-    font-size:11px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:1.6px; margin-top:3px;
+    font-size:10.5px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1.3px; margin-top:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
+  .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
   header .live{
+    margin-left:auto;
     flex:none;
     font-family:'JetBrains Mono',monospace; font-size:10px;
     color:var(--gold); border:1px solid var(--gold-dim);
@@ -59,7 +64,7 @@
   }
   /* ---------- alternador de idioma PT/ES ---------- */
   .lang-toggle{
-    margin-left:auto; flex:none; display:flex;
+    flex:none; display:flex;
     border:1px solid var(--line); border-radius:99px; overflow:hidden;
     background:var(--bg2);
   }
@@ -70,9 +75,10 @@
   }
   .lang-toggle button.active{background:var(--gold); color:#141310; font-weight:600}
   /* ---------- areas ---------- */
-  main{flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column}
+  main{flex:1; min-height:0; display:flex; flex-direction:column}
   .hidden{display:none !important}
   /* ---------- portao (sem chave) ---------- */
+  #gate{flex:1; min-height:0; overflow-y:auto; padding:20px}
   #gate .intro{
     font-size:16.5px; line-height:1.65; color:var(--text);
   }
@@ -114,12 +120,12 @@
     margin:30px 0 10px;
   }
   /* ---------- starters ---------- */
-  .starters{display:flex; flex-direction:column; gap:9px}
+  .starters{display:flex; flex-direction:column; gap:7px}
   .starter{
     text-align:left; cursor:pointer;
     background:var(--bg2); color:var(--text);
-    border:1px solid var(--line); border-radius:12px;
-    padding:13px 15px; font-size:15px; font-family:'Inter',sans-serif;
+    border:1px solid var(--line); border-radius:11px;
+    padding:10px 13px; font-size:14.5px; line-height:1.4; font-family:'Inter',sans-serif;
     transition:border-color .15s;
   }
   .starter:hover,.starter:active{border-color:var(--gold)}
@@ -128,8 +134,8 @@
   .starters.teaser .starter{cursor:default; opacity:.55; pointer-events:none}
   /* ---------- chat ---------- */
   #chat{flex:1; display:flex; flex-direction:column; min-height:0}
-  #messages{flex:1; overflow-y:auto; padding:4px 2px 10px; display:flex; flex-direction:column; gap:14px}
-  .msg{max-width:88%; padding:13px 16px; border-radius:var(--radius); font-size:15.5px; line-height:1.6; white-space:pre-wrap; word-wrap:break-word}
+  #messages{flex:1; min-height:0; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:12px}
+  .msg{max-width:90%; padding:12px 15px; border-radius:var(--radius); font-size:16.5px; line-height:1.62; white-space:pre-wrap; word-wrap:break-word}
   .msg.author{
     align-self:flex-start; background:var(--author-bubble);
     border:1px solid var(--line); border-bottom-left-radius:6px;
@@ -143,15 +149,15 @@
     letter-spacing:1.4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;
   }
   .msg.typing{color:var(--muted); font-style:italic}
-  #startersBox{padding:12px 0 4px}
+  #startersBox{flex:none; padding:8px 16px 6px}
   #startersBox .teaser-title{
     font-family:'JetBrains Mono',monospace; font-size:11px;
-    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint); margin-bottom:10px;
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint); margin-bottom:8px;
   }
   /* ---------- compositor ---------- */
   #composer{
     flex:none; display:flex; gap:10px; align-items:flex-end;
-    padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     border-top:1px solid var(--line); background:var(--bg);
   }
   #msgInput{
@@ -169,45 +175,30 @@
   #sendBtn:disabled{opacity:.45; cursor:default}
   #sendBtn:active{transform:scale(.95)}
   footer{
-    flex:none; text-align:center; padding:8px 20px 12px;
-    font-family:'JetBrains Mono',monospace; font-size:10px;
+    flex:none; text-align:center; padding:5px 12px 7px;
+    font-family:'JetBrains Mono',monospace; font-size:9.5px;
     letter-spacing:1.4px; color:var(--faint); text-transform:uppercase;
   }
   footer b{color:var(--gold-dim); font-weight:500}
 </style>
-    <!-- Meta Pixel Code -->
-    <script>
-        !function (f, b, e, v, n, t, s) {
-            if (f.fbq) return; n = f.fbq = function () {
-                n.callMethod ?
-                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-            n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1182469167628710');
-        fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1182469167628710&ev=PageView&noscript=1" /></noscript>
-    <!-- End Meta Pixel Code -->
 </head>
 <body>
 
 <header>
-  <img src="dostoievski-avatar.jpg" alt="Fiódor Dostoiévski">
-  <div class="who">
-    <h1>Fiódor <span>Dostoiévski</span></h1>
-    <p id="bookLine">Crime e Castigo · 1866</p>
+  <div class="hrow">
+    <img src="dostoievski-avatar.jpg" alt="Fiódor Dostoiévski">
+    <div class="who">
+      <h1>Fiódor <span>Dostoiévski</span></h1>
+      <p id="bookLine">Crime e Castigo · 1866</p>
+    </div>
   </div>
-  <div class="lang-toggle" role="group" aria-label="Idioma">
-    <button type="button" id="langPt" class="active">PT</button>
-    <button type="button" id="langEs">ES</button>
+  <div class="controls">
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button type="button" id="langPt" class="active">PT</button>
+      <button type="button" id="langEs">ES</button>
+    </div>
+    <div class="live" id="liveBadge">Conversa ativa</div>
   </div>
-  <div class="live" id="liveBadge">Conversa ativa</div>
 </header>
 
 <main>
@@ -250,7 +241,7 @@
   <button id="sendBtn" type="submit" aria-label="Enviar">↑</button>
 </form>
 
-<footer>Eles Não Morreram · <b id="footerTag">Autores mortos, vozes vivas</b></footer>
+<footer id="pageFooter">Eles Não Morreram · <b id="footerTag">Autores mortos, vozes vivas</b></footer>
 
 <script>
 /* ================= CONFIG ================= */
@@ -408,6 +399,7 @@ function openChat() {
   gate.classList.add('hidden');
   chatBox.classList.remove('hidden');
   composer.classList.remove('hidden');
+  $('pageFooter').classList.add('hidden');
   $('liveBadge').style.display = 'block';
   if (chatHistory.length === 0) addMessage('assistant', t().greeting);
   msgInput.focus();
@@ -417,6 +409,7 @@ function backToGate(msg) {
   chatBox.classList.add('hidden');
   composer.classList.add('hidden');
   gate.classList.remove('hidden');
+  $('pageFooter').classList.remove('hidden');
   $('liveBadge').style.display = 'none';
   $('gateError').textContent = msg || '';
 }
