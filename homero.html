@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Homero: Ilíada | Eles Não Morreram</title>
+<meta name="description" content="Converse com Homero sobre a Ilíada: Aquiles, Heitor, a cólera, a glória e a guerra. Ele fala em primeira pessoa, como o aedo que cantou os heróis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0C; --bg2:#121214; --card:#17171A; --line:#26262B;
+    --gold:#C2A96A; --gold-dim:#9A8552;
+    --text:#EDEDEA; --muted:#9C9CA3; --faint:#6B6B72;
+    --user-bubble:#232329; --author-bubble:#141416;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    display:flex; flex-direction:column;
+    max-width:560px; margin:0 auto;
+    height:100dvh;
+  }
+  /* ---------- cabecalho ---------- */
+  header{
+    display:flex; flex-direction:column; gap:10px;
+    padding:12px 16px 10px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#101012, var(--bg));
+    flex:none;
+  }
+  .hrow{display:flex; align-items:center; gap:12px; min-width:0}
+  header img{
+    width:52px; height:52px; border-radius:50%;
+    object-fit:cover; object-position:top;
+    border:2px solid var(--gold);
+    flex:none;
+  }
+  header .who{min-width:0; flex:1}
+  header h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(18px, 5.4vw, 21px); font-weight:700; letter-spacing:.2px; line-height:1.15;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  header h1 span{color:var(--gold)}
+  header p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1.3px; margin-top:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  header .live{
+    margin-left:auto;
+    flex:none;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    color:var(--gold); border:1px solid var(--gold-dim);
+    padding:4px 8px; border-radius:99px; letter-spacing:1px;
+    display:none;
+  }
+  /* ---------- alternador de idioma PT/ES ---------- */
+  .lang-toggle{
+    flex:none; display:flex;
+    border:1px solid var(--line); border-radius:99px; overflow:hidden;
+    background:var(--bg2);
+  }
+  .lang-toggle button{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px;
+    color:var(--muted); padding:5px 10px; line-height:1.4;
+  }
+  .lang-toggle button.active{background:var(--gold); color:#141310; font-weight:600}
+  /* ---------- areas ---------- */
+  main{flex:1; min-height:0; display:flex; flex-direction:column}
+  .hidden{display:none !important}
+  /* ---------- portao (sem chave) ---------- */
+  #gate{flex:1; min-height:0; overflow-y:auto; padding:20px}
+  #gate .intro{
+    font-size:16.5px; line-height:1.65; color:var(--text);
+  }
+  #gate .intro strong{color:var(--gold); font-weight:600}
+  #gate .frase{
+    margin:22px 0; padding:16px 18px;
+    border-left:3px solid var(--gold);
+    background:var(--bg2); border-radius:0 12px 12px 0;
+    font-size:15.5px; line-height:1.6; color:var(--text); font-style:italic;
+  }
+  #gate label{
+    display:block; font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--muted); margin:26px 0 8px;
+  }
+  #gate .keyrow{display:flex; gap:10px}
+  #keyInput{
+    flex:1; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:16px;
+    padding:14px 16px; outline:none; text-transform:uppercase;
+  }
+  #keyInput:focus{border-color:var(--gold)}
+  #enterBtn{
+    flex:none; border:none; cursor:pointer;
+    background:var(--gold); color:#141310;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    padding:14px 22px; border-radius:12px;
+  }
+  #enterBtn:active{transform:scale(.97)}
+  #gateError{color:#E08A8A; font-size:13.5px; margin-top:10px; min-height:18px}
+  #gate .buy{
+    margin-top:14px; font-size:13.5px; color:var(--muted); line-height:1.55;
+  }
+  #gate .buy a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
+  #gate .teaser-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint);
+    margin:30px 0 10px;
+  }
+  /* ---------- starters ---------- */
+  .starters{display:flex; flex-direction:column; gap:7px}
+  .starter{
+    text-align:left; cursor:pointer;
+    background:var(--bg2); color:var(--text);
+    border:1px solid var(--line); border-radius:11px;
+    padding:10px 13px; font-size:14.5px; line-height:1.4; font-family:'Inter',sans-serif;
+    transition:border-color .15s;
+  }
+  .starter:hover,.starter:active{border-color:var(--gold)}
+  .starter::before{content:'“'; color:var(--gold)}
+  .starter::after{content:'”'; color:var(--gold)}
+  .starters.teaser .starter{cursor:default; opacity:.55; pointer-events:none}
+  /* ---------- chat ---------- */
+  #chat{flex:1; display:flex; flex-direction:column; min-height:0}
+  #messages{flex:1; min-height:0; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:12px}
+  .msg{max-width:90%; padding:12px 15px; border-radius:var(--radius); font-size:16.5px; line-height:1.62; white-space:pre-wrap; word-wrap:break-word}
+  .msg.author{
+    align-self:flex-start; background:var(--author-bubble);
+    border:1px solid var(--line); border-bottom-left-radius:6px;
+  }
+  .msg.user{
+    align-self:flex-end; background:var(--user-bubble);
+    border:1px solid #34343C; border-bottom-right-radius:6px;
+  }
+  .msg .name{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .msg.typing{color:var(--muted); font-style:italic}
+  #startersBox{flex:none; padding:8px 16px 6px}
+  #startersBox .teaser-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint); margin-bottom:8px;
+  }
+  /* ---------- compositor ---------- */
+  #composer{
+    flex:none; display:flex; gap:10px; align-items:flex-end;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--bg);
+  }
+  #msgInput{
+    flex:1; min-width:0; resize:none; max-height:120px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    color:var(--text); font-family:'Inter',sans-serif; font-size:16px;
+    padding:13px 15px; outline:none;
+  }
+  #msgInput:focus{border-color:var(--gold)}
+  #sendBtn{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    border:none; cursor:pointer; background:var(--gold); color:#141310;
+    font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  #sendBtn:disabled{opacity:.45; cursor:default}
+  #sendBtn:active{transform:scale(.95)}
+  footer{
+    flex:none; text-align:center; padding:5px 12px 7px;
+    font-family:'JetBrains Mono',monospace; font-size:9.5px;
+    letter-spacing:1.4px; color:var(--faint); text-transform:uppercase;
+  }
+  footer b{color:var(--gold-dim); font-weight:500}
+</style>
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1182469167628710');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1182469167628710&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zwju1794vd");
+</script>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <img src="homero-avatar.jpg" alt="Homero">
+    <div class="who">
+      <h1><span>Homero</span></h1>
+      <p id="bookLine">Ilíada · c. século VIII a.C.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button type="button" id="langPt" class="active">PT</button>
+      <button type="button" id="langEs">ES</button>
+    </div>
+    <div class="live" id="liveBadge">Conversa ativa</div>
+  </div>
+</header>
+
+<main>
+  <!-- ======= SEM CHAVE: apresentacao + campo da chave ======= -->
+  <section id="gate">
+    <p class="intro" id="introText">
+      Eu cantei a <strong>Ilíada</strong>, o poema da cólera de Aquiles e dos cinquenta dias que decidiram a guerra de Troia. Nela estão o kléos, a glória que não morre, a honra de Heitor, a fúria dos deuses e o preço que cada herói paga pelo nome que deixa. Pergunte, e eu respondo como o aedo que viu tudo isso de perto, canto por canto.
+    </p>
+    <div class="frase" id="fraseText">“Canta, ó musa, a ira de Aquiles, o filho de Peleu, que trouxe infinitas dores aos aqueus e lançou ao Hades as almas de muitos heróis valentes.”</div>
+
+    <label for="keyInput" id="keyLabel">Sua chave de acesso</label>
+    <div class="keyrow">
+      <input id="keyInput" type="text" placeholder="Ex.: FD8K2" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="enterBtn" type="button">Entrar</button>
+    </div>
+    <div id="gateError"></div>
+    <p class="buy" id="buyText">
+      A chave acompanha o volume <em>Ilíada</em> do projeto Eles Não Morreram.
+      Ainda não tem a sua? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Garanta a sua</a>.
+    </p>
+
+    <div class="teaser-title" id="teaserTitle">Perguntas que você poderá fazer</div>
+    <div class="starters teaser" id="teaserStarters"></div>
+  </section>
+
+  <!-- ======= COM CHAVE: conversa ======= -->
+  <section id="chat" class="hidden">
+    <div id="messages"></div>
+    <div id="startersBox">
+      <div class="teaser-title" id="startTitle">Comece por uma pergunta</div>
+      <div class="starters" id="chatStarters"></div>
+    </div>
+  </section>
+</main>
+
+<form id="composer" class="hidden">
+  <textarea id="msgInput" rows="1" placeholder="Pergunte ao autor…"></textarea>
+  <button id="sendBtn" type="submit" aria-label="Enviar">↑</button>
+</form>
+
+<footer id="pageFooter">Eles Não Morreram · <b id="footerTag">Autores mortos, vozes vivas</b></footer>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  // Endpoint do Worker (Cloudflare), o mesmo motor multi-autor.
+  endpoint: 'https://agente.elesnaomorreram.com.br/chat',
+  // Checkout Kirvano do volume Ilíada.
+  checkoutUrl: 'https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914',
+  storageKey: 'enm_chave_homero',
+  langStorageKey: 'enm_idioma_homero',
+  authorName: 'Homero',
+  autor: 'homero'
+};
+
+/* ============ IDIOMAS (PT padrao / ES) ============ */
+const I18N = {
+  pt: {
+    pageTitle: 'Homero: Ilíada | Eles Não Morreram',
+    bookLine: 'Ilíada · c. século VIII a.C.',
+    live: 'Conversa ativa',
+    intro: 'Eu cantei a <strong>Ilíada</strong>, o poema da cólera de Aquiles e dos cinquenta dias que decidiram a guerra de Troia. Nela estão o kléos, a glória que não morre, a honra de Heitor, a fúria dos deuses e o preço que cada herói paga pelo nome que deixa. Pergunte, e eu respondo como o aedo que viu tudo isso de perto, canto por canto.',
+    frase: '“Canta, ó musa, a ira de Aquiles, o filho de Peleu, que trouxe infinitas dores aos aqueus e lançou ao Hades as almas de muitos heróis valentes.”',
+    keyLabel: 'Sua chave de acesso',
+    enter: 'Entrar',
+    buy: 'A chave acompanha o volume <em>Ilíada</em> do projeto Eles Não Morreram. Ainda não tem a sua? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Garanta a sua</a>.',
+    teaserTitle: 'Perguntas que você poderá fazer',
+    startTitle: 'Comece por uma pergunta',
+    msgPlaceholder: 'Pergunte ao autor…',
+    footerTag: 'Autores mortos, vozes vivas',
+    greeting: 'Você veio ouvir a Ilíada. Eu sou o aedo que cantou a cólera de Aquiles e a queda dos heróis diante de Troia. Pergunte o que quiser: de Aquiles, de Heitor, dos deuses ou da glória, e eu respondo como quem estava lá.',
+    starters: [
+      'Por que Aquiles é o maior herói?',
+      'Heitor ou Aquiles: quem você admira mais?',
+      'O que é kléos, a glória dos heróis?',
+      'Como começa a Ilíada, e por que começa pela cólera?'
+    ],
+    typing: 'escrevendo…',
+    errEmptyKey: 'Digite a chave que acompanha o seu volume.',
+    errNoKey: 'Sua chave não foi encontrada. Digite-a para continuar.',
+    errBadKey: 'Esta chave não foi reconhecida. Confira os caracteres e tente de novo.',
+    limitMsg: 'Você já ouviu muito por hoje. Volte amanhã. Até os heróis descansam entre um canto e outro.',
+    failMsg: 'Não consegui responder agora. Tente outra vez em instantes.'
+  },
+  es: {
+    pageTitle: 'Homero: Ilíada | Eles Não Morreram',
+    bookLine: 'Ilíada · c. siglo VIII a.C.',
+    live: 'Conversación activa',
+    intro: 'Canté la <strong>Ilíada</strong>, el poema de la cólera de Aquiles y de los cincuenta días que decidieron la guerra de Troya. En ella están el kléos, la gloria que no muere, el honor de Héctor, la furia de los dioses y el precio que cada héroe paga por el nombre que deja. Pregunta, y respondo como el aedo que vio todo eso de cerca, canto por canto.',
+    frase: '“Canta, oh musa, la ira de Aquiles, el hijo de Peleo, que trajo infinitos dolores a los aqueos y lanzó al Hades las almas de muchos héroes valientes.”',
+    keyLabel: 'Tu clave de acceso',
+    enter: 'Entrar',
+    buy: 'La clave acompaña el volumen <em>Ilíada</em> del proyecto Eles Não Morreram. ¿Aún no tienes la tuya? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Consigue la tuya</a>.',
+    teaserTitle: 'Preguntas que podrás hacer',
+    startTitle: 'Empieza con una pregunta',
+    msgPlaceholder: 'Pregunta al autor…',
+    footerTag: 'Autores muertos, voces vivas',
+    greeting: 'Viniste a escuchar la Ilíada. Soy el aedo que cantó la cólera de Aquiles y la caída de los héroes ante Troya. Pregunta lo que quieras: de Aquiles, de Héctor, de los dioses o de la gloria, y respondo como quien estuvo allí.',
+    starters: [
+      '¿Por qué Aquiles es el mayor héroe?',
+      '¿Héctor o Aquiles: a quién admiras más?',
+      '¿Qué es el kléos, la gloria de los héroes?',
+      '¿Cómo empieza la Ilíada, y por qué empieza por la cólera?'
+    ],
+    typing: 'escribiendo…',
+    errEmptyKey: 'Escribe la clave que acompaña tu volumen.',
+    errNoKey: 'Tu clave no fue encontrada. Escríbela para continuar.',
+    errBadKey: 'Esta clave no fue reconocida. Revisa los caracteres e inténtalo de nuevo.',
+    limitMsg: 'Ya escuchaste mucho por hoy. Vuelve mañana. Hasta los héroes descansan entre un canto y otro.',
+    failMsg: 'No pude responder ahora. Inténtalo de nuevo en unos instantes.'
+  }
+};
+let LANG = localStorage.getItem(CONFIG.langStorageKey) === 'es' ? 'es' : 'pt';
+const t = () => I18N[LANG];
+/* ========================================== */
+
+const $ = (id) => document.getElementById(id);
+const gate = $('gate'), chatBox = $('chat'), composer = $('composer');
+const messagesEl = $('messages'), msgInput = $('msgInput'), sendBtn = $('sendBtn');
+const chatHistory = []; // {role: 'user'|'assistant', content: string}
+let sending = false;
+
+/* ---------- starters ---------- */
+function renderStarters(container, clickable) {
+  container.innerHTML = '';
+  t().starters.forEach((text) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'starter';
+    b.textContent = text;
+    if (clickable) b.addEventListener('click', () => { msgInput.value = text; sendCurrent(); });
+    container.appendChild(b);
+  });
+}
+function renderAllStarters() {
+  renderStarters($('teaserStarters'), false);
+  renderStarters($('chatStarters'), true);
+}
+
+/* ---------- idioma PT/ES ---------- */
+function applyLang(lang) {
+  LANG = lang === 'es' ? 'es' : 'pt';
+  localStorage.setItem(CONFIG.langStorageKey, LANG);
+  const d = t();
+  document.documentElement.lang = LANG === 'es' ? 'es' : 'pt-BR';
+  document.title = d.pageTitle;
+  $('bookLine').textContent = d.bookLine;
+  $('liveBadge').textContent = d.live;
+  $('introText').innerHTML = d.intro;
+  $('fraseText').textContent = d.frase;
+  $('keyLabel').textContent = d.keyLabel;
+  $('enterBtn').textContent = d.enter;
+  $('buyText').innerHTML = d.buy;
+  $('teaserTitle').textContent = d.teaserTitle;
+  $('startTitle').textContent = d.startTitle;
+  msgInput.placeholder = d.msgPlaceholder;
+  $('footerTag').textContent = d.footerTag;
+  $('langPt').classList.toggle('active', LANG === 'pt');
+  $('langEs').classList.toggle('active', LANG === 'es');
+  renderAllStarters();
+}
+$('langPt').addEventListener('click', () => applyLang('pt'));
+$('langEs').addEventListener('click', () => applyLang('es'));
+
+/* ---------- chave de acesso ---------- */
+function getKey() {
+  const fromUrl = new URLSearchParams(location.search).get('chave');
+  if (fromUrl) {
+    localStorage.setItem(CONFIG.storageKey, fromUrl.trim().toUpperCase());
+    return fromUrl.trim().toUpperCase();
+  }
+  return (localStorage.getItem(CONFIG.storageKey) || '').trim().toUpperCase();
+}
+function setKey(key) {
+  localStorage.setItem(CONFIG.storageKey, key);
+  const url = new URL(location.href);
+  url.searchParams.set('chave', key);
+  window.history.replaceState(null, '', url);
+}
+function clearKey() {
+  localStorage.removeItem(CONFIG.storageKey);
+  const url = new URL(location.href);
+  url.searchParams.delete('chave');
+  window.history.replaceState(null, '', url);
+}
+
+$('enterBtn').addEventListener('click', tryEnter);
+$('keyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryEnter(); });
+function tryEnter() {
+  const key = $('keyInput').value.trim().toUpperCase();
+  if (!key) { $('gateError').textContent = t().errEmptyKey; return; }
+  $('gateError').textContent = '';
+  setKey(key);
+  openChat();
+}
+
+/* ---------- conversa ---------- */
+function openChat() {
+  gate.classList.add('hidden');
+  chatBox.classList.remove('hidden');
+  composer.classList.remove('hidden');
+  $('pageFooter').classList.add('hidden');
+  $('liveBadge').textContent = t().live;
+  $('liveBadge').style.display = 'block';
+  if (chatHistory.length === 0) addMessage('assistant', t().greeting);
+  msgInput.focus();
+}
+function backToGate(msg) {
+  clearKey();
+  chatBox.classList.add('hidden');
+  composer.classList.add('hidden');
+  gate.classList.remove('hidden');
+  $('pageFooter').classList.remove('hidden');
+  $('liveBadge').style.display = 'none';
+  $('gateError').textContent = msg || '';
+}
+
+function addMessage(role, content, extraClass) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'author') + (extraClass ? ' ' + extraClass : '');
+  if (role === 'assistant') {
+    const n = document.createElement('span');
+    n.className = 'name'; n.textContent = CONFIG.authorName;
+    div.appendChild(n);
+  }
+  div.appendChild(document.createTextNode(content));
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return div;
+}
+
+composer.addEventListener('submit', (e) => { e.preventDefault(); sendCurrent(); });
+msgInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCurrent(); }
+});
+msgInput.addEventListener('input', () => {
+  msgInput.style.height = 'auto';
+  msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+});
+
+async function sendCurrent() {
+  const text = msgInput.value.trim();
+  if (!text || sending) return;
+  const key = getKey();
+  if (!key) { backToGate(t().errNoKey); return; }
+  const payload = { chave: key, autor: CONFIG.autor, mensagens: chatHistory, idioma: LANG };
+
+  sending = true; sendBtn.disabled = true;
+  addMessage('user', text);
+  chatHistory.push({ role: 'user', content: text });
+  payload.mensagens = chatHistory;
+  msgInput.value = ''; msgInput.style.height = 'auto';
+  $('startersBox').classList.add('hidden');
+  const typing = addMessage('assistant', t().typing, 'typing');
+
+  try {
+    const resp = await fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({}));
+    typing.remove();
+    if (resp.status === 401) {
+      chatHistory.pop();
+      backToGate(t().errBadKey);
+      return;
+    }
+    if (resp.status === 429) {
+      chatHistory.pop();
+      addMessage('assistant', t().limitMsg);
+      return;
+    }
+    if (!resp.ok || !data.resposta) throw new Error('resposta invalida');
+    addMessage('assistant', data.resposta);
+    chatHistory.push({ role: 'assistant', content: data.resposta });
+  } catch (err) {
+    typing.remove();
+    chatHistory.pop();
+    addMessage('assistant', t().failMsg);
+  } finally {
+    sending = false; sendBtn.disabled = false;
+    msgInput.focus();
+  }
+}
+
+/* ---------- inicio ---------- */
+applyLang(LANG);
+if (getKey()) openChat();
+</script>
+</body>
+</html>
