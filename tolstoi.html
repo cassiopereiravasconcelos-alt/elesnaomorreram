@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tolstói: Anna Kariênina | Eles Não Morreram</title>
+<meta name="description" content="Converse com Tolstói sobre Anna Kariênina: amor, destino, a vastidão da vida russa e o que acontece quando as escolhas humanas colidem com o mundo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0C; --bg2:#121214; --card:#17171A; --line:#26262B;
+    --gold:#C2A96A; --gold-dim:#9A8552;
+    --text:#EDEDEA; --muted:#9C9CA3; --faint:#6B6B72;
+    --user-bubble:#232329; --author-bubble:#141416;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    display:flex; flex-direction:column;
+    max-width:560px; margin:0 auto;
+    height:100dvh;
+  }
+  /* ---------- cabecalho ---------- */
+  header{
+    display:flex; flex-direction:column; gap:10px;
+    padding:12px 16px 10px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#101012, var(--bg));
+    flex:none;
+  }
+  .hrow{display:flex; align-items:center; gap:12px; min-width:0}
+  header img{
+    width:52px; height:52px; border-radius:50%;
+    object-fit:cover; object-position:top;
+    border:2px solid var(--gold);
+    flex:none;
+  }
+  header .who{min-width:0; flex:1}
+  header h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(18px, 5.4vw, 21px); font-weight:700; letter-spacing:.2px; line-height:1.15;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  header h1 span{color:var(--gold)}
+  header p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1.3px; margin-top:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  header .live{
+    margin-left:auto;
+    flex:none;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    color:var(--gold); border:1px solid var(--gold-dim);
+    padding:4px 8px; border-radius:99px; letter-spacing:1px;
+    display:none;
+  }
+  /* ---------- alternador de idioma PT/ES ---------- */
+  .lang-toggle{
+    flex:none; display:flex;
+    border:1px solid var(--line); border-radius:99px; overflow:hidden;
+    background:var(--bg2);
+  }
+  .lang-toggle button{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px;
+    color:var(--muted); padding:5px 10px; line-height:1.4;
+  }
+  .lang-toggle button.active{background:var(--gold); color:#141310; font-weight:600}
+  /* ---------- areas ---------- */
+  main{flex:1; min-height:0; display:flex; flex-direction:column}
+  .hidden{display:none !important}
+  /* ---------- portao (sem chave) ---------- */
+  #gate{flex:1; min-height:0; overflow-y:auto; padding:20px}
+  #gate .intro{
+    font-size:16.5px; line-height:1.65; color:var(--text);
+  }
+  #gate .intro strong{color:var(--gold); font-weight:600}
+  #gate .frase{
+    margin:22px 0; padding:16px 18px;
+    border-left:3px solid var(--gold);
+    background:var(--bg2); border-radius:0 12px 12px 0;
+    font-size:15.5px; line-height:1.6; color:var(--text); font-style:italic;
+  }
+  #gate label{
+    display:block; font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--muted); margin:26px 0 8px;
+  }
+  #gate .keyrow{display:flex; gap:10px}
+  #keyInput{
+    flex:1; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:16px;
+    padding:14px 16px; outline:none; text-transform:uppercase;
+  }
+  #keyInput:focus{border-color:var(--gold)}
+  #enterBtn{
+    flex:none; border:none; cursor:pointer;
+    background:var(--gold); color:#141310;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    padding:14px 22px; border-radius:12px;
+  }
+  #enterBtn:active{transform:scale(.97)}
+  #gateError{color:#E08A8A; font-size:13.5px; margin-top:10px; min-height:18px}
+  #gate .buy{
+    margin-top:14px; font-size:13.5px; color:var(--muted); line-height:1.55;
+  }
+  #gate .buy a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
+  #gate .teaser-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint);
+    margin:30px 0 10px;
+  }
+  /* ---------- starters ---------- */
+  .starters{display:flex; flex-direction:column; gap:7px}
+  .starter{
+    text-align:left; cursor:pointer;
+    background:var(--bg2); color:var(--text);
+    border:1px solid var(--line); border-radius:11px;
+    padding:10px 13px; font-size:14.5px; line-height:1.4; font-family:'Inter',sans-serif;
+    transition:border-color .15s;
+  }
+  .starter:hover,.starter:active{border-color:var(--gold)}
+  .starter::before{content:'“'; color:var(--gold)}
+  .starter::after{content:'”'; color:var(--gold)}
+  .starters.teaser .starter{cursor:default; opacity:.55; pointer-events:none}
+  /* ---------- chat ---------- */
+  #chat{flex:1; display:flex; flex-direction:column; min-height:0}
+  #messages{flex:1; min-height:0; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:12px}
+  .msg{max-width:90%; padding:12px 15px; border-radius:var(--radius); font-size:16.5px; line-height:1.62; white-space:pre-wrap; word-wrap:break-word}
+  .msg.author{
+    align-self:flex-start; background:var(--author-bubble);
+    border:1px solid var(--line); border-bottom-left-radius:6px;
+  }
+  .msg.user{
+    align-self:flex-end; background:var(--user-bubble);
+    border:1px solid #34343C; border-bottom-right-radius:6px;
+  }
+  .msg .name{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .msg.typing{color:var(--muted); font-style:italic}
+  #startersBox{flex:none; padding:8px 16px 6px}
+  #startersBox .teaser-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:1.6px; text-transform:uppercase; color:var(--faint); margin-bottom:8px;
+  }
+  /* ---------- compositor ---------- */
+  #composer{
+    flex:none; display:flex; gap:10px; align-items:flex-end;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--bg);
+  }
+  #msgInput{
+    flex:1; min-width:0; resize:none; max-height:120px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    color:var(--text); font-family:'Inter',sans-serif; font-size:16px;
+    padding:13px 15px; outline:none;
+  }
+  #msgInput:focus{border-color:var(--gold)}
+  #sendBtn{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    border:none; cursor:pointer; background:var(--gold); color:#141310;
+    font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  #sendBtn:disabled{opacity:.45; cursor:default}
+  #sendBtn:active{transform:scale(.95)}
+  footer{
+    flex:none; text-align:center; padding:5px 12px 7px;
+    font-family:'JetBrains Mono',monospace; font-size:9.5px;
+    letter-spacing:1.4px; color:var(--faint); text-transform:uppercase;
+  }
+  footer b{color:var(--gold-dim); font-weight:500}
+</style>
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1182469167628710');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1182469167628710&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zwju1794vd");
+</script>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <img src="tolstoi-avatar.jpg" alt="Tolstói">
+    <div class="who">
+      <h1><span>Tolstói</span></h1>
+      <p id="bookLine">Anna Kariênina · 1877</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button type="button" id="langPt" class="active">PT</button>
+      <button type="button" id="langEs">ES</button>
+    </div>
+    <div class="live" id="liveBadge">Conversa ativa</div>
+  </div>
+</header>
+
+<main>
+  <!-- ======= SEM CHAVE: apresentacao + campo da chave ======= -->
+  <section id="gate">
+    <p class="intro" id="introText">
+      Eu escrevi <strong>Anna Kariênina</strong> como um romance sobre tudo: o amor que destrói e o amor que salva, a fé, o campo, a cidade, a morte. Nela estão Anna e Vrônski, Lyovin procurando o sentido da vida no trabalho da terra, e a Rússia inteira respirando em cada página. Pergunte, e eu respondo como quem observou cada alma de perto, sem pressa e sem julgar depressa.
+    </p>
+    <div class="frase" id="fraseText">“Todas as famílias felizes se parecem umas com as outras; cada família infeliz é infeliz à sua maneira.”</div>
+
+    <label for="keyInput" id="keyLabel">Sua chave de acesso</label>
+    <div class="keyrow">
+      <input id="keyInput" type="text" placeholder="Ex.: FD8K2" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="enterBtn" type="button">Entrar</button>
+    </div>
+    <div id="gateError"></div>
+    <p class="buy" id="buyText">
+      A chave acompanha o volume <em>Anna Kariênina</em> do projeto Eles Não Morreram.
+      Ainda não tem a sua? <a href="https://pay.kirvano.com/677484e7-2dc8-453a-8455-ba51c8fc7aeb">Garanta a sua</a>.
+    </p>
+
+    <div class="teaser-title" id="teaserTitle">Perguntas que você poderá fazer</div>
+    <div class="starters teaser" id="teaserStarters"></div>
+  </section>
+
+  <!-- ======= COM CHAVE: conversa ======= -->
+  <section id="chat" class="hidden">
+    <div id="messages"></div>
+    <div id="startersBox">
+      <div class="teaser-title" id="startTitle">Comece por uma pergunta</div>
+      <div class="starters" id="chatStarters"></div>
+    </div>
+  </section>
+</main>
+
+<form id="composer" class="hidden">
+  <textarea id="msgInput" rows="1" placeholder="Pergunte ao autor…"></textarea>
+  <button id="sendBtn" type="submit" aria-label="Enviar">↑</button>
+</form>
+
+<footer id="pageFooter">Eles Não Morreram · <b id="footerTag">Autores mortos, vozes vivas</b></footer>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  // Endpoint do Worker (Cloudflare), o mesmo motor multi-autor.
+  endpoint: 'https://agente.elesnaomorreram.com.br/chat',
+  // Checkout Kirvano do volume Anna Kariênina.
+  checkoutUrl: 'https://pay.kirvano.com/677484e7-2dc8-453a-8455-ba51c8fc7aeb',
+  storageKey: 'enm_chave_tolstoi',
+  langStorageKey: 'enm_idioma_tolstoi',
+  authorName: 'Tolstói',
+  autor: 'tolstoi'
+};
+
+/* ============ IDIOMAS (PT padrao / ES) ============ */
+const I18N = {
+  pt: {
+    pageTitle: 'Tolstói: Anna Kariênina | Eles Não Morreram',
+    bookLine: 'Anna Kariênina · 1877',
+    live: 'Conversa ativa',
+    intro: 'Eu escrevi <strong>Anna Kariênina</strong> como um romance sobre tudo: o amor que destrói e o amor que salva, a fé, o campo, a cidade, a morte. Nela estão Anna e Vrônski, Lyovin procurando o sentido da vida no trabalho da terra, e a Rússia inteira respirando em cada página. Pergunte, e eu respondo como quem observou cada alma de perto, sem pressa e sem julgar depressa.',
+    frase: '“Todas as famílias felizes se parecem umas com as outras; cada família infeliz é infeliz à sua maneira.”',
+    keyLabel: 'Sua chave de acesso',
+    enter: 'Entrar',
+    buy: 'A chave acompanha o volume <em>Anna Kariênina</em> do projeto Eles Não Morreram. Ainda não tem a sua? <a href="https://pay.kirvano.com/677484e7-2dc8-453a-8455-ba51c8fc7aeb">Garanta a sua</a>.',
+    teaserTitle: 'Perguntas que você poderá fazer',
+    startTitle: 'Comece por uma pergunta',
+    msgPlaceholder: 'Pergunte ao autor…',
+    footerTag: 'Autores mortos, vozes vivas',
+    greeting: 'Você veio conversar sobre Anna Kariênina. Eu sou Liev Tolstói, e escrevi esse livro para olhar a alma humana até o fundo: o amor, a culpa, a fé, o trabalho. Pergunte o que quiser: de Anna, de Lyovin, do trem, e eu respondo com a calma de quem teve tempo de observar a vida.',
+    starters: [
+      'Anna Karenina é culpada ou vítima?',
+      'Quem é Lyovin e por que ele importa tanto?',
+      'O que o trem significa no romance?',
+      'Por que Tolstói começa com "todas as famílias felizes"?'
+    ],
+    typing: 'escrevendo…',
+    errEmptyKey: 'Digite a chave que acompanha o seu volume.',
+    errNoKey: 'Sua chave não foi encontrada. Digite-a para continuar.',
+    errBadKey: 'Esta chave não foi reconhecida. Confira os caracteres e tente de novo.',
+    limitMsg: 'Você já perguntou muito por hoje. Volte amanhã. A vida é longa, e as respostas boas pedem tempo.',
+    failMsg: 'Não consegui responder agora. Tente outra vez em instantes.'
+  },
+  es: {
+    pageTitle: 'Tolstói: Anna Karénina | Eles Não Morreram',
+    bookLine: 'Anna Karénina · 1877',
+    live: 'Conversación activa',
+    intro: 'Escribí <strong>Anna Karénina</strong> como una novela sobre todo: el amor que destruye y el amor que salva, la fe, el campo, la ciudad, la muerte. En ella están Anna y Vronski, Lyovin buscando el sentido de la vida en el trabajo de la tierra, y Rusia entera respirando en cada página. Pregunta, y respondo como quien observó cada alma de cerca, sin prisa y sin juzgar rápido.',
+    frase: '“Todas las familias felices se parecen unas a otras; cada familia infeliz es infeliz a su manera.”',
+    keyLabel: 'Tu clave de acceso',
+    enter: 'Entrar',
+    buy: 'La clave acompaña el volumen <em>Anna Karénina</em> del proyecto Eles Não Morreram. ¿Aún no tienes la tuya? <a href="https://pay.kirvano.com/677484e7-2dc8-453a-8455-ba51c8fc7aeb">Consigue la tuya</a>.',
+    teaserTitle: 'Preguntas que podrás hacer',
+    startTitle: 'Empieza con una pregunta',
+    msgPlaceholder: 'Pregunta al autor…',
+    footerTag: 'Autores muertos, voces vivas',
+    greeting: 'Viniste a conversar sobre Anna Karénina. Soy Liev Tolstói, y escribí este libro para mirar el alma humana hasta el fondo: el amor, la culpa, la fe, el trabajo. Pregunta lo que quieras: de Anna, de Lyovin, del tren, y respondo con la calma de quien tuvo tiempo de observar la vida.',
+    starters: [
+      '¿Es Anna Karenina culpable o víctima?',
+      '¿Quién es Lyovin y por qué importa tanto?',
+      '¿Qué significa el tren en la novela?',
+      '¿Por qué Tolstói empieza con "todas las familias felices"?'
+    ],
+    typing: 'escribiendo…',
+    errEmptyKey: 'Escribe la clave que acompaña tu volumen.',
+    errNoKey: 'Tu clave no fue encontrada. Escríbela para continuar.',
+    errBadKey: 'Esta clave no fue reconocida. Revisa los caracteres e inténtalo de nuevo.',
+    limitMsg: 'Ya preguntaste mucho por hoy. Vuelve mañana. La vida es larga, y las buenas respuestas piden tiempo.',
+    failMsg: 'No pude responder ahora. Inténtalo de nuevo en unos instantes.'
+  }
+};
+let LANG = localStorage.getItem(CONFIG.langStorageKey) === 'es' ? 'es' : 'pt';
+const t = () => I18N[LANG];
+/* ========================================== */
+
+const $ = (id) => document.getElementById(id);
+const gate = $('gate'), chatBox = $('chat'), composer = $('composer');
+const messagesEl = $('messages'), msgInput = $('msgInput'), sendBtn = $('sendBtn');
+const chatHistory = []; // {role: 'user'|'assistant', content: string}
+let sending = false;
+
+/* ---------- starters ---------- */
+function renderStarters(container, clickable) {
+  container.innerHTML = '';
+  t().starters.forEach((text) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'starter';
+    b.textContent = text;
+    if (clickable) b.addEventListener('click', () => { msgInput.value = text; sendCurrent(); });
+    container.appendChild(b);
+  });
+}
+function renderAllStarters() {
+  renderStarters($('teaserStarters'), false);
+  renderStarters($('chatStarters'), true);
+}
+
+/* ---------- idioma PT/ES ---------- */
+function applyLang(lang) {
+  LANG = lang === 'es' ? 'es' : 'pt';
+  localStorage.setItem(CONFIG.langStorageKey, LANG);
+  const d = t();
+  document.documentElement.lang = LANG === 'es' ? 'es' : 'pt-BR';
+  document.title = d.pageTitle;
+  $('bookLine').textContent = d.bookLine;
+  $('liveBadge').textContent = d.live;
+  $('introText').innerHTML = d.intro;
+  $('fraseText').textContent = d.frase;
+  $('keyLabel').textContent = d.keyLabel;
+  $('enterBtn').textContent = d.enter;
+  $('buyText').innerHTML = d.buy;
+  $('teaserTitle').textContent = d.teaserTitle;
+  $('startTitle').textContent = d.startTitle;
+  msgInput.placeholder = d.msgPlaceholder;
+  $('footerTag').textContent = d.footerTag;
+  $('langPt').classList.toggle('active', LANG === 'pt');
+  $('langEs').classList.toggle('active', LANG === 'es');
+  renderAllStarters();
+}
+$('langPt').addEventListener('click', () => applyLang('pt'));
+$('langEs').addEventListener('click', () => applyLang('es'));
+
+/* ---------- chave de acesso ---------- */
+function getKey() {
+  const fromUrl = new URLSearchParams(location.search).get('chave');
+  if (fromUrl) {
+    localStorage.setItem(CONFIG.storageKey, fromUrl.trim().toUpperCase());
+    return fromUrl.trim().toUpperCase();
+  }
+  return (localStorage.getItem(CONFIG.storageKey) || '').trim().toUpperCase();
+}
+function setKey(key) {
+  localStorage.setItem(CONFIG.storageKey, key);
+  const url = new URL(location.href);
+  url.searchParams.set('chave', key);
+  window.history.replaceState(null, '', url);
+}
+function clearKey() {
+  localStorage.removeItem(CONFIG.storageKey);
+  const url = new URL(location.href);
+  url.searchParams.delete('chave');
+  window.history.replaceState(null, '', url);
+}
+
+$('enterBtn').addEventListener('click', tryEnter);
+$('keyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryEnter(); });
+function tryEnter() {
+  const key = $('keyInput').value.trim().toUpperCase();
+  if (!key) { $('gateError').textContent = t().errEmptyKey; return; }
+  $('gateError').textContent = '';
+  setKey(key);
+  openChat();
+}
+
+/* ---------- conversa ---------- */
+function openChat() {
+  gate.classList.add('hidden');
+  chatBox.classList.remove('hidden');
+  composer.classList.remove('hidden');
+  $('pageFooter').classList.add('hidden');
+  $('liveBadge').textContent = t().live;
+  $('liveBadge').style.display = 'block';
+  if (chatHistory.length === 0) addMessage('assistant', t().greeting);
+  msgInput.focus();
+}
+function backToGate(msg) {
+  clearKey();
+  chatBox.classList.add('hidden');
+  composer.classList.add('hidden');
+  gate.classList.remove('hidden');
+  $('pageFooter').classList.remove('hidden');
+  $('liveBadge').style.display = 'none';
+  $('gateError').textContent = msg || '';
+}
+
+function addMessage(role, content, extraClass) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'author') + (extraClass ? ' ' + extraClass : '');
+  if (role === 'assistant') {
+    const n = document.createElement('span');
+    n.className = 'name'; n.textContent = CONFIG.authorName;
+    div.appendChild(n);
+  }
+  div.appendChild(document.createTextNode(content));
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return div;
+}
+
+composer.addEventListener('submit', (e) => { e.preventDefault(); sendCurrent(); });
+msgInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCurrent(); }
+});
+msgInput.addEventListener('input', () => {
+  msgInput.style.height = 'auto';
+  msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+});
+
+async function sendCurrent() {
+  const text = msgInput.value.trim();
+  if (!text || sending) return;
+  const key = getKey();
+  if (!key) { backToGate(t().errNoKey); return; }
+  const payload = { chave: key, autor: CONFIG.autor, mensagens: chatHistory, idioma: LANG };
+
+  sending = true; sendBtn.disabled = true;
+  addMessage('user', text);
+  chatHistory.push({ role: 'user', content: text });
+  payload.mensagens = chatHistory;
+  msgInput.value = ''; msgInput.style.height = 'auto';
+  $('startersBox').classList.add('hidden');
+  const typing = addMessage('assistant', t().typing, 'typing');
+
+  try {
+    const resp = await fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({}));
+    typing.remove();
+    if (resp.status === 401) {
+      chatHistory.pop();
+      backToGate(t().errBadKey);
+      return;
+    }
+    if (resp.status === 429) {
+      chatHistory.pop();
+      addMessage('assistant', t().limitMsg);
+      return;
+    }
+    if (!resp.ok || !data.resposta) throw new Error('resposta invalida');
+    addMessage('assistant', data.resposta);
+    chatHistory.push({ role: 'assistant', content: data.resposta });
+  } catch (err) {
+    typing.remove();
+    chatHistory.pop();
+    addMessage('assistant', t().failMsg);
+  } finally {
+    sending = false; sendBtn.disabled = false;
+    msgInput.focus();
+  }
+}
+
+/* ---------- inicio ---------- */
+applyLang(LANG);
+if (getKey()) openChat();
+</script>
+</body>
+</html>
