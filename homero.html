@@ -62,6 +62,14 @@
     padding:4px 8px; border-radius:99px; letter-spacing:1px;
     display:none;
   }
+  /* ---------- marca: caminho para a home ---------- */
+  .brand-home{
+    align-self:flex-start;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--faint); text-decoration:none;
+  }
+  .brand-home b{color:var(--gold-dim); font-weight:500}
   /* ---------- alternador de idioma PT/ES ---------- */
   .lang-toggle{
     flex:none; display:flex;
@@ -110,10 +118,42 @@
   }
   #enterBtn:active{transform:scale(.97)}
   #gateError{color:#E08A8A; font-size:13.5px; margin-top:10px; min-height:18px}
+  /* ---------- teste gratis (sem chave) ---------- */
+  #testBtn{
+    width:100%; margin-top:24px; cursor:pointer;
+    background:var(--gold); color:#141310; border:none; border-radius:12px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;
+    padding:15px 18px;
+  }
+  #testBtn:active{transform:scale(.98)}
+  #gate .test-note{margin-top:9px; font-size:13px; color:var(--muted); text-align:center; line-height:1.5}
+  #testBar{
+    flex:none; padding:8px 16px; border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.4px;
+    text-transform:uppercase; color:var(--gold); background:var(--bg2);
+  }
+  .test-end{
+    align-self:stretch; max-width:100%;
+    background:var(--bg2); border:1px solid var(--gold-dim); border-radius:14px;
+    padding:16px 18px; font-size:15.5px; line-height:1.65; white-space:pre-wrap; word-wrap:break-word;
+  }
+  .test-end .name{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .test-end a{
+    display:block; margin-top:14px; text-align:center;
+    background:var(--gold); color:#141310; text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    padding:13px 18px; border-radius:12px;
+  }
+  .test-end a:active{transform:scale(.98)}
   #gate .buy{
     margin-top:14px; font-size:13.5px; color:var(--muted); line-height:1.55;
   }
   #gate .buy a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
+  #gate .others{margin-top:10px; font-size:13.5px; color:var(--muted); line-height:1.55}
+  #gate .others a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
   #gate .teaser-title{
     font-family:'JetBrains Mono',monospace; font-size:11px;
     letter-spacing:1.6px; text-transform:uppercase; color:var(--faint);
@@ -211,6 +251,7 @@
 <body>
 
 <header>
+  <a class="brand-home" href="https://elesnaomorreram.com.br/">← <b>Eles Não Morreram</b></a>
   <div class="hrow">
     <img src="homero-avatar.jpg" alt="Homero">
     <div class="who">
@@ -235,6 +276,9 @@
     </p>
     <div class="frase" id="fraseText">“Canta, ó musa, a ira de Aquiles, o filho de Peleu, que trouxe infinitas dores aos aqueus e lançou ao Hades as almas de muitos heróis valentes.”</div>
 
+    <button id="testBtn" type="button">Experimente agora: 2 perguntas grátis</button>
+    <p class="test-note" id="testNote">Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.</p>
+
     <label for="keyInput" id="keyLabel">Sua chave de acesso</label>
     <div class="keyrow">
       <input id="keyInput" type="text" placeholder="Ex.: FD8K2" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -245,6 +289,7 @@
       A chave acompanha o volume <em>Ilíada</em> do projeto Eles Não Morreram.
       Ainda não tem a sua? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Garanta a sua</a>.
     </p>
+    <p class="others"><a id="othersLink" href="https://elesnaomorreram.com.br/">Conhecer os outros autores</a></p>
 
     <div class="teaser-title" id="teaserTitle">Perguntas que você poderá fazer</div>
     <div class="starters teaser" id="teaserStarters"></div>
@@ -252,6 +297,7 @@
 
   <!-- ======= COM CHAVE: conversa ======= -->
   <section id="chat" class="hidden">
+    <div id="testBar" class="hidden">Pergunta 1 de 2</div>
     <div id="messages"></div>
     <div id="startersBox">
       <div class="teaser-title" id="startTitle">Comece por uma pergunta</div>
@@ -288,6 +334,13 @@ const I18N = {
     live: 'Conversa ativa',
     intro: 'Eu cantei a <strong>Ilíada</strong>, o poema da cólera de Aquiles e dos cinquenta dias que decidiram a guerra de Troia. Nela estão o kléos, a glória que não morre, a honra de Heitor, a fúria dos deuses e o preço que cada herói paga pelo nome que deixa. Pergunte, e eu respondo como o aedo que viu tudo isso de perto, canto por canto.',
     frase: '“Canta, ó musa, a ira de Aquiles, o filho de Peleu, que trouxe infinitas dores aos aqueus e lançou ao Hades as almas de muitos heróis valentes.”',
+    testBtn: 'Experimente agora: 2 perguntas grátis',
+    testNote: 'Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.',
+    testLive: 'Teste grátis',
+    testCounter: 'Pergunta {n} de 2',
+    testEnd: 'Você fez duas perguntas, e eu cantei o que os deuses me deram a cantar. Mas duas perguntas são só o primeiro canto. A Ilíada inteira espera: a cólera de Aquiles, a astúcia de Odisseu, Heitor diante dos muros de Troia. Na conversa completa não há limite de perguntas. Quem tem a chave volta quando quer e pede o canto que quiser. Eu estarei aqui, como sempre estive: onde a memória dos homens guarda os feitos dos heróis.',
+    fullBtn: 'Quero a conversa completa',
+    others: 'Conhecer os outros autores',
     keyLabel: 'Sua chave de acesso',
     enter: 'Entrar',
     buy: 'A chave acompanha o volume <em>Ilíada</em> do projeto Eles Não Morreram. Ainda não tem a sua? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Garanta a sua</a>.',
@@ -315,6 +368,13 @@ const I18N = {
     live: 'Conversación activa',
     intro: 'Canté la <strong>Ilíada</strong>, el poema de la cólera de Aquiles y de los cincuenta días que decidieron la guerra de Troya. En ella están el kléos, la gloria que no muere, el honor de Héctor, la furia de los dioses y el precio que cada héroe paga por el nombre que deja. Pregunta, y respondo como el aedo que vio todo eso de cerca, canto por canto.',
     frase: '“Canta, oh musa, la ira de Aquiles, el hijo de Peleo, que trajo infinitos dolores a los aqueos y lanzó al Hades las almas de muchos héroes valientes.”',
+    testBtn: 'Pruébalo ahora: 2 preguntas gratis',
+    testNote: 'Sin clave y sin registro. La conversación completa, sin límite, es de quien tiene la clave.',
+    testLive: 'Prueba gratis',
+    testCounter: 'Pregunta {n} de 2',
+    testEnd: 'Hiciste dos preguntas, y canté lo que los dioses me dieron para cantar. Pero dos preguntas son solo el primer canto. La Ilíada entera espera: la cólera de Aquiles, la astucia de Odiseo, Héctor ante los muros de Troya. En la conversación completa no hay límite de preguntas. Quien tiene la clave vuelve cuando quiere y pide el canto que quiere. Yo estaré aquí, como siempre estuve: donde la memoria de los hombres guarda las hazañas de los héroes.',
+    fullBtn: 'Quiero la conversación completa',
+    others: 'Conocer a los demás autores',
     keyLabel: 'Tu clave de acceso',
     enter: 'Entrar',
     buy: 'La clave acompaña el volumen <em>Ilíada</em> del proyecto Eles Não Morreram. ¿Aún no tienes la tuya? <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914">Consigue la tuya</a>.',
@@ -346,6 +406,8 @@ const gate = $('gate'), chatBox = $('chat'), composer = $('composer');
 const messagesEl = $('messages'), msgInput = $('msgInput'), sendBtn = $('sendBtn');
 const chatHistory = []; // {role: 'user'|'assistant', content: string}
 let sending = false;
+let mode = 'key'; // 'key' (comprador, sem limite) ou 'test' (teste gratis, 2 perguntas)
+let testAsked = 0; // perguntas ja respondidas no modo teste
 
 /* ---------- starters ---------- */
 function renderStarters(container, clickable) {
@@ -372,9 +434,13 @@ function applyLang(lang) {
   document.documentElement.lang = LANG === 'es' ? 'es' : 'pt-BR';
   document.title = d.pageTitle;
   $('bookLine').textContent = d.bookLine;
-  $('liveBadge').textContent = d.live;
+  $('liveBadge').textContent = mode === 'test' ? d.testLive : d.live;
   $('introText').innerHTML = d.intro;
   $('fraseText').textContent = d.frase;
+  $('testBtn').textContent = d.testBtn;
+  $('testNote').textContent = d.testNote;
+  if (mode === 'test') updateTestBar();
+  $('othersLink').textContent = d.others;
   $('keyLabel').textContent = d.keyLabel;
   $('enterBtn').textContent = d.enter;
   $('buyText').innerHTML = d.buy;
@@ -417,23 +483,42 @@ function tryEnter() {
   const key = $('keyInput').value.trim().toUpperCase();
   if (!key) { $('gateError').textContent = t().errEmptyKey; return; }
   $('gateError').textContent = '';
+  mode = 'key';
   setKey(key);
   openChat();
 }
 
 /* ---------- conversa ---------- */
+function updateTestBar() {
+  const bar = $('testBar');
+  if (mode !== 'test') { bar.classList.add('hidden'); return; }
+  bar.textContent = t().testCounter.replace('{n}', Math.min(testAsked + 1, 2));
+  bar.classList.remove('hidden');
+}
+function startTest() {
+  mode = 'test';
+  testAsked = 0;
+  openChat();
+}
+$('testBtn').addEventListener('click', startTest);
+
 function openChat() {
   gate.classList.add('hidden');
   chatBox.classList.remove('hidden');
   composer.classList.remove('hidden');
   $('pageFooter').classList.add('hidden');
-  $('liveBadge').textContent = t().live;
+  $('liveBadge').textContent = mode === 'test' ? t().testLive : t().live;
   $('liveBadge').style.display = 'block';
+  updateTestBar();
   if (chatHistory.length === 0) addMessage('assistant', t().greeting);
   msgInput.focus();
 }
 function backToGate(msg) {
   clearKey();
+  mode = 'key';
+  testAsked = 0;
+  msgInput.disabled = false;
+  $('testBar').classList.add('hidden');
   chatBox.classList.add('hidden');
   composer.classList.add('hidden');
   gate.classList.remove('hidden');
@@ -465,12 +550,39 @@ msgInput.addEventListener('input', () => {
   msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
 });
 
+/* ---------- fim do teste gratis ---------- */
+function endTest() {
+  $('startersBox').classList.add('hidden');
+  $('testBar').classList.add('hidden');
+  msgInput.disabled = true;
+  sendBtn.disabled = true;
+  const card = document.createElement('div');
+  card.className = 'test-end';
+  const n = document.createElement('span');
+  n.className = 'name'; n.textContent = CONFIG.authorName;
+  card.appendChild(n);
+  card.appendChild(document.createTextNode(t().testEnd));
+  const a = document.createElement('a');
+  a.href = CONFIG.checkoutUrl;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = t().fullBtn;
+  card.appendChild(a);
+  messagesEl.appendChild(card);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
 async function sendCurrent() {
   const text = msgInput.value.trim();
   if (!text || sending) return;
-  const key = getKey();
-  if (!key) { backToGate(t().errNoKey); return; }
-  const payload = { chave: key, autor: CONFIG.autor, mensagens: chatHistory, idioma: LANG };
+  const isTest = mode === 'test';
+  let payload;
+  if (isTest) {
+    payload = { modo: 'teste', autor: CONFIG.autor, mensagens: chatHistory, idioma: LANG };
+  } else {
+    const key = getKey();
+    if (!key) { backToGate(t().errNoKey); return; }
+    payload = { chave: key, autor: CONFIG.autor, mensagens: chatHistory, idioma: LANG };
+  }
 
   sending = true; sendBtn.disabled = true;
   addMessage('user', text);
@@ -488,6 +600,11 @@ async function sendCurrent() {
     });
     const data = await resp.json().catch(() => ({}));
     typing.remove();
+    if (resp.status === 403 && isTest) {
+      chatHistory.pop();
+      endTest();
+      return;
+    }
     if (resp.status === 401) {
       chatHistory.pop();
       backToGate(t().errBadKey);
@@ -501,19 +618,25 @@ async function sendCurrent() {
     if (!resp.ok || !data.resposta) throw new Error('resposta invalida');
     addMessage('assistant', data.resposta);
     chatHistory.push({ role: 'assistant', content: data.resposta });
+    if (isTest) {
+      testAsked++;
+      if (testAsked >= 2) { endTest(); return; }
+      updateTestBar();
+    }
   } catch (err) {
     typing.remove();
     chatHistory.pop();
     addMessage('assistant', t().failMsg);
   } finally {
-    sending = false; sendBtn.disabled = false;
-    msgInput.focus();
+    sending = false; sendBtn.disabled = msgInput.disabled;
+    if (!msgInput.disabled) msgInput.focus();
   }
 }
 
 /* ---------- inicio ---------- */
 applyLang(LANG);
 if (getKey()) openChat();
+else if (new URLSearchParams(location.search).get('teste') === '1') startTest();
 </script>
 </body>
 </html>
