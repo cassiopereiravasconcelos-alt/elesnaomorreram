@@ -62,6 +62,14 @@
     padding:4px 8px; border-radius:99px; letter-spacing:1px;
     display:none;
   }
+  /* ---------- marca: caminho para a home ---------- */
+  .brand-home{
+    align-self:flex-start;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--faint); text-decoration:none;
+  }
+  .brand-home b{color:var(--gold-dim); font-weight:500}
   /* ---------- alternador de idioma PT/ES ---------- */
   .lang-toggle{
     flex:none; display:flex;
@@ -144,6 +152,8 @@
     margin-top:14px; font-size:13.5px; color:var(--muted); line-height:1.55;
   }
   #gate .buy a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
+  #gate .others{margin-top:10px; font-size:13.5px; color:var(--muted); line-height:1.55}
+  #gate .others a{color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-dim)}
   #gate .teaser-title{
     font-family:'JetBrains Mono',monospace; font-size:11px;
     letter-spacing:1.6px; text-transform:uppercase; color:var(--faint);
@@ -241,6 +251,7 @@
 <body>
 
 <header>
+  <a class="brand-home" href="https://elesnaomorreram.com.br/">← <b>Eles Não Morreram</b></a>
   <div class="hrow">
     <img src="dostoievski-avatar.jpg" alt="Fiódor Dostoiévski">
     <div class="who">
@@ -267,7 +278,7 @@
     </p>
     <div class="frase" id="fraseText">“O sofrimento é o preço que se paga pela consciência.”</div>
 
-    <button id="testBtn" type="button">Experimente agora: 3 perguntas grátis</button>
+    <button id="testBtn" type="button">Experimente agora: 2 perguntas grátis</button>
     <p class="test-note" id="testNote">Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.</p>
 
     <label for="keyInput" id="keyLabel">Sua chave de acesso</label>
@@ -280,6 +291,7 @@
       A chave acompanha o volume <em>Crime e Castigo</em> do projeto Eles Não Morreram.
       Ainda não tem a sua? <a href="https://elesnaomorreram.com.br">Conheça o projeto</a>.
     </p>
+    <p class="others"><a id="othersLink" href="https://elesnaomorreram.com.br/">Conhecer os outros autores</a></p>
 
     <div class="teaser-title" id="teaserTitle">Perguntas que você poderá fazer</div>
     <div class="starters teaser" id="teaserStarters"></div>
@@ -287,7 +299,7 @@
 
   <!-- ======= COM CHAVE: conversa ======= -->
   <section id="chat" class="hidden">
-    <div id="testBar" class="hidden">Pergunta 1 de 3</div>
+    <div id="testBar" class="hidden">Pergunta 1 de 2</div>
     <div id="messages"></div>
     <div id="startersBox">
       <div class="teaser-title" id="startTitle">Comece por uma pergunta</div>
@@ -323,15 +335,16 @@ const I18N = {
     live: 'Conversa ativa',
     intro: 'Eu escrevi <strong>Crime e Castigo</strong> para mostrar o que acontece quando um homem acredita estar acima do bem e do mal. Agora você pode me perguntar sobre isso: sobre Raskólnikov, Sônia, a culpa, a redenção, e eu respondo como quem criou cada um deles.',
     frase: '“O sofrimento é o preço que se paga pela consciência.”',
-    testBtn: 'Experimente agora: 3 perguntas grátis',
+    testBtn: 'Experimente agora: 2 perguntas grátis',
     testNote: 'Sem chave e sem cadastro. A conversa completa, sem limite, é de quem tem a chave.',
     testLive: 'Teste grátis',
-    testCounter: 'Pergunta {n} de 3',
-    testEnd: 'Você perguntou três vezes, e eu respondi como respondo a quem lê o meu livro: sem pressa e sem mentira. Mas três perguntas são só a porta. Dentro da casa há o Raskólnikov inteiro, a Sônia, o Porfírio, a culpa e a redenção. E a conversa completa não tem limite de perguntas. Quem tem a chave volta quando quer e pergunta o que quiser. Eu estarei aqui, como sempre estive: dentro do livro, esperando.',
+    testCounter: 'Pergunta {n} de 2',
+    testEnd: 'Você perguntou duas vezes, e eu respondi como respondo a quem lê o meu livro: sem pressa e sem mentira. Mas duas perguntas são só a porta. Dentro da casa há o Raskólnikov inteiro, a Sônia, o Porfírio, a culpa e a redenção. E a conversa completa não tem limite de perguntas. Quem tem a chave volta quando quer e pergunta o que quiser. Eu estarei aqui, como sempre estive: dentro do livro, esperando.',
     fullBtn: 'Quero a conversa completa',
     keyLabel: 'Sua chave de acesso',
     enter: 'Entrar',
     buy: 'A chave acompanha o volume <em>Crime e Castigo</em> do projeto Eles Não Morreram. Ainda não tem a sua? <a href="https://elesnaomorreram.com.br">Conheça o projeto</a>.',
+    others: 'Conhecer os outros autores',
     teaserTitle: 'Perguntas que você poderá fazer',
     startTitle: 'Comece por uma pergunta',
     msgPlaceholder: 'Pergunte ao autor…',
@@ -356,15 +369,16 @@ const I18N = {
     live: 'Conversación activa',
     intro: 'Escribí <strong>Crimen y castigo</strong> para mostrar lo que ocurre cuando un hombre cree estar por encima del bien y del mal. Ahora puedes preguntarme sobre eso: sobre Raskólnikov, Sonia, la culpa, la redención, y respondo como quien creó a cada uno de ellos.',
     frase: '“El sufrimiento es el precio que se paga por la conciencia.”',
-    testBtn: 'Pruébalo ahora: 3 preguntas gratis',
+    testBtn: 'Pruébalo ahora: 2 preguntas gratis',
     testNote: 'Sin clave y sin registro. La conversación completa, sin límite, es de quien tiene la clave.',
     testLive: 'Prueba gratis',
-    testCounter: 'Pregunta {n} de 3',
-    testEnd: 'Preguntaste tres veces, y respondí como respondo a quien lee mi libro: sin prisa y sin mentira. Pero tres preguntas son solo la puerta. Dentro de la casa está Raskólnikov entero, Sonia, Porfirio, la culpa y la redención. Y la conversación completa no tiene límite de preguntas. Quien tiene la clave vuelve cuando quiere y pregunta lo que quiere. Yo estaré aquí, como siempre estuve: dentro del libro, esperando.',
+    testCounter: 'Pregunta {n} de 2',
+    testEnd: 'Preguntaste dos veces, y respondí como respondo a quien lee mi libro: sin prisa y sin mentira. Pero dos preguntas son solo la puerta. Dentro de la casa está Raskólnikov entero, Sonia, Porfirio, la culpa y la redención. Y la conversación completa no tiene límite de preguntas. Quien tiene la clave vuelve cuando quiere y pregunta lo que quiere. Yo estaré aquí, como siempre estuve: dentro del libro, esperando.',
     fullBtn: 'Quiero la conversación completa',
     keyLabel: 'Tu clave de acceso',
     enter: 'Entrar',
     buy: 'La clave acompaña el volumen <em>Crimen y castigo</em> del proyecto Eles Não Morreram. ¿Aún no tienes la tuya? <a href="https://elesnaomorreram.com.br">Conoce el proyecto</a>.',
+    others: 'Conocer a los demás autores',
     teaserTitle: 'Preguntas que podrás hacer',
     startTitle: 'Empieza con una pregunta',
     msgPlaceholder: 'Pregunta al autor…',
@@ -393,7 +407,7 @@ const gate = $('gate'), chatBox = $('chat'), composer = $('composer');
 const messagesEl = $('messages'), msgInput = $('msgInput'), sendBtn = $('sendBtn');
 const chatHistory = []; // {role: 'user'|'assistant', content: string}
 let sending = false;
-let mode = 'key'; // 'key' (comprador, sem limite) ou 'test' (teste gratis, 3 perguntas)
+let mode = 'key'; // 'key' (comprador, sem limite) ou 'test' (teste gratis, 2 perguntas)
 let testAsked = 0; // perguntas ja respondidas no modo teste
 
 /* ---------- starters ---------- */
@@ -430,6 +444,7 @@ function applyLang(lang) {
   $('keyLabel').textContent = d.keyLabel;
   $('enterBtn').textContent = d.enter;
   $('buyText').innerHTML = d.buy;
+  $('othersLink').textContent = d.others;
   $('teaserTitle').textContent = d.teaserTitle;
   $('startTitle').textContent = d.startTitle;
   msgInput.placeholder = d.msgPlaceholder;
@@ -478,7 +493,7 @@ function tryEnter() {
 function updateTestBar() {
   const bar = $('testBar');
   if (mode !== 'test') { bar.classList.add('hidden'); return; }
-  bar.textContent = t().testCounter.replace('{n}', Math.min(testAsked + 1, 3));
+  bar.textContent = t().testCounter.replace('{n}', Math.min(testAsked + 1, 2));
   bar.classList.remove('hidden');
 }
 function startTest() {
@@ -606,7 +621,7 @@ async function sendCurrent() {
     chatHistory.push({ role: 'assistant', content: data.resposta });
     if (isTest) {
       testAsked++;
-      if (testAsked >= 3) { endTest(); return; }
+      if (testAsked >= 2) { endTest(); return; }
       updateTestBar();
     }
   } catch (err) {
