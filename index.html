@@ -4,25 +4,26 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Eles Não Morreram</title>
+    <title>Converse com Dostoiévski, Platão e os grandes autores | Eles Não Morreram</title>
     <meta name="description"
-        content="Autores mortos, vozes vivas. Clássicos explicados por quem os escreveu. Você escuta?">
+        content="Converse com Dostoiévski, Platão, Homero, Cervantes, Ortega e Tolstói sobre os clássicos que escreveram. Faça 2 perguntas grátis a um autor.">
+    <link rel="canonical" href="https://elesnaomorreram.com.br/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://elesnaomorreram.com.br/">
-    <meta property="og:title" content="Eles Não Morreram">
+    <meta property="og:title" content="Converse com Dostoiévski, Platão e os grandes autores | Eles Não Morreram">
     <meta property="og:description"
-        content="Autores mortos, vozes vivas. Clássicos explicados por quem os escreveu. Você escuta?">
+        content="Converse com Dostoiévski, Platão, Homero, Cervantes, Ortega e Tolstói sobre os clássicos que escreveram. Faça 2 perguntas grátis a um autor.">
     <meta property="og:image" content="https://elesnaomorreram.com.br/assets/raw_files/og-preview-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Eles Não Morreram">
+    <meta name="twitter:title" content="Converse com Dostoiévski, Platão e os grandes autores | Eles Não Morreram">
     <meta name="twitter:description"
-        content="Autores mortos, vozes vivas. Clássicos explicados por quem os escreveu. Você escuta?">
+        content="Converse com Dostoiévski, Platão, Homero, Cervantes, Ortega e Tolstói sobre os clássicos que escreveram. Faça 2 perguntas grátis a um autor.">
     <meta name="twitter:image" content="https://elesnaomorreram.com.br/assets/raw_files/og-preview-v2.jpg">
 
     <!-- Favicon -->
@@ -376,9 +377,9 @@
         <div id="hero-video-container" class="absolute inset-0 z-0 bg-cinematic-black transition-all duration-700">
             <!-- Videos start paused. Play only when Trailer is clicked. -->
             <video class="hero-video hidden md:block" src="./assets/raw_files/Hero Session.mp4" playsinline muted
-                preload="auto"></video>
+                preload="none"></video>
             <video class="hero-video block md:hidden" src="./assets/raw_files/Hero Session Vertical.mp4" playsinline
-                muted preload="auto"></video>
+                muted preload="none"></video>
         </div>
 
         <!-- Close Trailer Button -->
@@ -542,7 +543,7 @@
                     <div
                         class="relative w-full aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] rounded-sm overflow-hidden reveal-image shadow-2xl shadow-black/50">
                         <!-- Image -->
-                        <img src="./assets/raw_files/platao2.png" alt="O Autor Presente"
+                        <img loading="lazy" src="./assets/raw_files/platao2.webp" alt="O Autor Presente"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-110 image-parallax" />
 
                         <!-- Cinematic Overlays for Depth and Shadows -->
@@ -578,7 +579,7 @@
                         class="relative w-full h-full rounded-sm overflow-hidden reveal-image shadow-2xl shadow-black/60 bg-cinematic-black">
                         <!-- Video -->
                         <video id="video-step3" src="./assets/raw_files/Video Fiodor - Pagina Index.mp4"
-                            poster="./assets/raw_files/Fiodor Base.png"
+                            poster="./assets/raw_files/fiodor-video-poster.jpg"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-110 image-parallax-2"
                             playsinline muted preload="metadata"></video>
 
@@ -696,7 +697,7 @@
                 <!-- 1. Crime e Castigo -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Fyodor Dostoevsky.png"
+                        <img loading="lazy" src="./assets/raw_files/Fyodor Dostoevsky.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Crime e Castigo" />
                         <div
@@ -739,7 +740,7 @@
                 <!-- 2. Os Demônios -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Fyodor Dostoevsky 2.png"
+                        <img loading="lazy" src="./assets/raw_files/Fyodor Dostoevsky 2.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Os Demônios" />
                         <div
@@ -777,7 +778,7 @@
                 <!-- 3. A República -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Platão.png"
+                        <img loading="lazy" src="./assets/raw_files/Platão.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="A República" />
                         <div
@@ -819,7 +820,7 @@
                 <!-- 4. O Banquete -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Platão 2.png"
+                        <img loading="lazy" src="./assets/raw_files/Platão 2.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="O Banquete" />
                         <div
@@ -856,7 +857,7 @@
                 <!-- 5. A Divina Comédia -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Dante Alighieri.png"
+                        <img loading="lazy" src="./assets/raw_files/Dante Alighieri.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="A Divina Comédia" />
                         <div
@@ -894,7 +895,7 @@
                 <!-- 6. Ilíada -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Homero.png"
+                        <img loading="lazy" src="./assets/raw_files/Homero.webp"
                             class="absolute inset-0 w-full h-full object-cover object-top scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Ilíada" />
                         <div
@@ -936,7 +937,7 @@
                 <!-- 7. Dom Quixote -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Miguel de Cervantes.png"
+                        <img loading="lazy" src="./assets/raw_files/Miguel de Cervantes.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Dom Quixote" />
                         <div
@@ -979,7 +980,7 @@
                 <!-- 8. Anna Karenina -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Leo Tosltoy.png"
+                        <img loading="lazy" src="./assets/raw_files/Leo Tosltoy.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Anna Karenina" />
                         <div
@@ -1022,7 +1023,7 @@
                 <!-- 9. Madame Bovary -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/Gustave Flaubert.png"
+                        <img loading="lazy" src="./assets/raw_files/Gustave Flaubert.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="Madame Bovary" />
                         <div
@@ -1060,7 +1061,7 @@
                 <!-- 10. A Rebelião das Massas -->
                 <div class="card-author opacity-0 group relative w-full aspect-[3/4] cursor-pointer">
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
-                        <img src="./assets/raw_files/José Ortega y Gasset.png"
+                        <img loading="lazy" src="./assets/raw_files/José Ortega y Gasset.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
                             alt="A Rebelião das Massas" />
                         <div
@@ -1131,7 +1132,7 @@
                 <div
                     class="card-testimonial opacity-0 flex-none w-[85vw] md:w-[420px] bg-cinematic-dark/60 backdrop-blur-md border border-wood-light/10 rounded-xl p-8 md:p-10 transition-all duration-500 hover:border-wood-light/30 hover:bg-cinematic-dark/80 hover:shadow-[0_0_40px_rgba(194,169,106,0.05)] snap-start flex flex-col justify-between">
                     <div class="testim-person">
-                        <img src="./assets/raw_files/avatar_rafael.png" alt="Rafael"
+                        <img loading="lazy" src="./assets/raw_files/avatar_rafael.webp" alt="Rafael"
                             class="w-10 h-10 rounded-full object-cover grayscale opacity-90 border border-wood-light/20">
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Rafael</span>
                     </div>
@@ -1156,7 +1157,7 @@
                 <div
                     class="card-testimonial opacity-0 flex-none w-[85vw] md:w-[420px] bg-cinematic-dark/60 backdrop-blur-md border border-wood-light/10 rounded-xl p-8 md:p-10 transition-all duration-500 hover:border-wood-light/30 hover:bg-cinematic-dark/80 hover:shadow-[0_0_40px_rgba(194,169,106,0.05)] snap-start flex flex-col justify-between">
                     <div class="testim-person">
-                        <img src="./assets/raw_files/avatar_mariana.png" alt="Mariana"
+                        <img loading="lazy" src="./assets/raw_files/avatar_mariana.webp" alt="Mariana"
                             class="w-10 h-10 rounded-full object-cover grayscale opacity-90 border border-wood-light/20">
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Mariana</span>
                     </div>
@@ -1174,7 +1175,7 @@
                 <div
                     class="card-testimonial opacity-0 flex-none w-[85vw] md:w-[420px] bg-cinematic-dark/60 backdrop-blur-md border border-wood-light/10 rounded-xl p-8 md:p-10 transition-all duration-500 hover:border-wood-light/30 hover:bg-cinematic-dark/80 hover:shadow-[0_0_40px_rgba(194,169,106,0.05)] snap-start flex flex-col justify-between">
                     <div class="testim-person">
-                        <img src="./assets/raw_files/avatar_lucas.png" alt="Lucas"
+                        <img loading="lazy" src="./assets/raw_files/avatar_lucas.webp" alt="Lucas"
                             class="w-10 h-10 rounded-full object-cover grayscale opacity-90 border border-wood-light/20">
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Lucas</span>
                     </div>
@@ -1192,7 +1193,7 @@
                 <div
                     class="card-testimonial opacity-0 flex-none w-[85vw] md:w-[420px] bg-cinematic-dark/60 backdrop-blur-md border border-wood-light/10 rounded-xl p-8 md:p-10 transition-all duration-500 hover:border-wood-light/30 hover:bg-cinematic-dark/80 hover:shadow-[0_0_40px_rgba(194,169,106,0.05)] snap-start flex flex-col justify-between">
                     <div class="testim-person">
-                        <img src="./assets/raw_files/avatar_fernanda.png" alt="Fernanda"
+                        <img loading="lazy" src="./assets/raw_files/avatar_fernanda.webp" alt="Fernanda"
                             class="w-10 h-10 rounded-full object-cover grayscale opacity-90 border border-wood-light/20">
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Fernanda</span>
                     </div>
@@ -1210,7 +1211,7 @@
                 <div
                     class="card-testimonial opacity-0 flex-none w-[85vw] md:w-[420px] bg-cinematic-dark/60 backdrop-blur-md border border-wood-light/10 rounded-xl p-8 md:p-10 transition-all duration-500 hover:border-wood-light/30 hover:bg-cinematic-dark/80 hover:shadow-[0_0_40px_rgba(194,169,106,0.05)] snap-start flex flex-col justify-between">
                     <div class="testim-person">
-                        <img src="./assets/raw_files/avatar_diego.png" alt="Diego"
+                        <img loading="lazy" src="./assets/raw_files/avatar_diego.webp" alt="Diego"
                             class="w-10 h-10 rounded-full object-cover grayscale opacity-90 border border-wood-light/20">
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Diego</span>
                     </div>
