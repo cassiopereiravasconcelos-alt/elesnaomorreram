@@ -1804,6 +1804,19 @@
         set('meta[name="twitter:title"]', m.title);
         set('meta[name="twitter:description"]', m.desc);
     }
+    const ENM_VIDEO_PT = './assets/raw_files/Video Fiodor - Pagina Index.mp4';
+    const ENM_VIDEO_ES = './assets/raw_files/video-fiodor-es.mp4';
+    function enmSetVideo(lang){
+        const v = document.getElementById('video-step3'); if (!v) return;
+        const alvo = lang === 'es' ? ENM_VIDEO_ES : ENM_VIDEO_PT;
+        if (v.getAttribute('src') === alvo) return;
+        const tocando = !v.paused && !v.ended;
+        const tempo = v.currentTime || 0;
+        v.setAttribute('src', alvo);
+        v.load();
+        if (tempo > 0) v.addEventListener('loadedmetadata', function h(){ try { v.currentTime = tempo; } catch(e){} v.removeEventListener('loadedmetadata', h); });
+        if (tocando) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    }
     function setLang(lang, save){
         const dict = lang === 'es' ? ENM_ES : ENM_PT;
         const dAlt = lang === 'es' ? ENM_ES_ALT : ENM_PT_ALT;
@@ -1815,6 +1828,7 @@
         document.querySelectorAll('[data-i18n-href]').forEach(el => { const v = dHref[el.dataset.i18nHref]; if (v !== undefined) el.setAttribute('href', v); });
         document.documentElement.lang = lang === 'es' ? 'es' : 'pt-BR';
         enmSetMeta(lang);
+        enmSetVideo(lang);
         document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
         if (save) { try { localStorage.setItem('enm-lang', lang); } catch(e){} }
         enmPropaga(lang);
