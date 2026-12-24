@@ -8,6 +8,9 @@
     <meta name="description"
         content="Converse com Dostoiévski, Platão, Homero, Cervantes, Ortega e Tolstói sobre os clássicos que escreveram. Faça 2 perguntas grátis a um autor.">
     <link rel="canonical" href="https://elesnaomorreram.com.br/">
+    <link rel="alternate" hreflang="pt-BR" href="https://elesnaomorreram.com.br/">
+    <link rel="alternate" hreflang="es" href="https://elesnaomorreram.com.br/es/">
+    <link rel="alternate" hreflang="x-default" href="https://elesnaomorreram.com.br/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -306,6 +309,12 @@
         #site-navigation { position:absolute; right:clamp(16px,3vw,32px); top:100%; width:min(17rem, calc(100vw - 32px)); padding:8px; background:#171514; border:1px solid #5d4e38; border-radius:10px; box-shadow:0 12px 30px #0008; }
         #site-navigation a { display:block; padding:11px 12px; color:#e8e6e3; border-radius:6px; }
         #site-navigation a:hover, #site-navigation a:focus-visible { background:#30271e; }
+        #site-header { gap:14px; }
+        #site-header .langs { margin-left:auto; display:flex; flex:none; border:1px solid rgba(194,169,106,.4); border-radius:99px; overflow:hidden; background:rgba(23,21,20,.85); }
+        #site-header .langs button, #site-header .langs a { border:none; background:transparent; cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px; color:#a8a29e; padding:5px 10px; line-height:1.4; text-decoration:none; display:flex; align-items:center; }
+        #site-header .langs button.active, #site-header .langs a.active { background:#C2A96A; color:#141310; font-weight:600; }
+        #site-header .langs button:focus-visible, #site-header .langs a:focus-visible { outline:2px solid #c2a96a; outline-offset:2px; }
+        #site-header #site-menu { margin-left:0; }
         #hero-section, #section-how-it-works, #section-authors, #section-testimonials { scroll-margin-top:80px; }
         #section-testimonials { padding-block:clamp(3rem, 7vw, 5rem); }
         #testim-carousel-track { align-items:flex-start; gap:16px; padding:4px 0 10px; }
@@ -355,16 +364,22 @@
     <!-- Header (Fixed to the top of the viewport) -->
     <header id="site-header" class="fixed top-0 w-full z-50 flex justify-between items-center">
         <a href="#hero-section" class="font-display font-medium text-ink-primary tracking-[0.2em] uppercase text-xs">@elesnaomorreram</a>
+        <!-- ENM-LANGS -->
+        <div class="langs" id="langs" role="group" aria-label="Idioma">
+            <button type="button" data-lang="pt" class="active">PT</button>
+            <button type="button" data-lang="es">ES</button>
+        </div>
+        <!-- /ENM-LANGS -->
         <details id="site-menu">
             <summary>
-                <span class="text-[10px] font-mono text-ink-secondary uppercase tracking-widest">Menu</span>
+                <span class="text-[10px] font-mono text-ink-secondary uppercase tracking-widest" data-i18n="nav_menu">Menu</span>
                 <span aria-hidden="true" class="w-8 h-8 rounded-full border border-wood-light/50 flex items-center justify-center">☰</span>
             </summary>
-            <nav id="site-navigation" aria-label="Navegação principal">
-                <a href="#hero-section">Início</a>
-                <a href="#section-how-it-works">Como funciona</a>
-                <a href="#section-authors">Volumes</a>
-                <a href="#section-testimonials">Depoimentos</a>
+            <nav id="site-navigation" aria-label="Navegação principal" data-i18n-aria="nav_label">
+                <a href="#hero-section" data-i18n="nav_inicio">Início</a>
+                <a href="#section-how-it-works" data-i18n="nav_como">Como funciona</a>
+                <a href="#section-authors" data-i18n="nav_volumes">Volumes</a>
+                <a href="#section-testimonials" data-i18n="nav_testim">Depoimentos</a>
             </nav>
         </details>
     </header>
@@ -402,19 +417,19 @@
 
                     <div class="flex items-center gap-4 mb-4 md:mb-[max(1rem,2vh)] opacity-0" id="intro-badge">
                         <div class="h-px w-8 bg-accent-gold"></div>
-                        <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-accent-gold">Biblioteca
+                        <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-accent-gold" data-i18n="hero_badge">Biblioteca
                             Viva</span>
                     </div>
 
                     <h1 class="font-display text-[3.25rem] sm:text-[3.5rem] md:text-[clamp(4.5rem,8vh,6rem)] lg:text-[clamp(5.5rem,11vh,7.5rem)] font-bold tracking-tighter leading-[0.95] md:leading-[0.9] mb-4 md:mb-[max(1rem,3vh)] text-ink-primary glow-text"
-                        id="hero-title">
+                        id="hero-title" data-i18n="hero_title">
                         Leia clássicos<br>
                         <span class="text-outline-ink opacity-80">conversando</span> com os<br>
                         autores que os escreveram.
                     </h1>
 
                     <p class="font-sans text-lg md:text-[clamp(1.125rem,2.5vh,1.25rem)] text-ink-secondary max-w-xl leading-relaxed font-light mb-6 md:mb-[max(1.5rem,4vh)] opacity-0"
-                        id="hero-desc">
+                        id="hero-desc" data-i18n="hero_desc">
                         Entre em grandes obras da literatura com uma experiência que responde suas dúvidas, ilumina
                         passagens difíceis e transforma a leitura em um diálogo vivo com o autor.
                     </p>
@@ -422,14 +437,14 @@
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 w-full opacity-0"
                         id="hero-ctas">
                         <a id="btn-ouvir" href="/dostoievski"
-                            class="btn-premium px-6 py-3.5 md:px-8 md:py-[max(0.75rem,2vh)] bg-wood-dark border border-wood-light text-ink-primary rounded-sm font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-3 hover:bg-wood-warm hover:border-accent-gold group w-full max-w-[280px] sm:max-w-none sm:w-auto">
+                            class="btn-premium px-6 py-3.5 md:px-8 md:py-[max(0.75rem,2vh)] bg-wood-dark border border-wood-light text-ink-primary rounded-sm font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-3 hover:bg-wood-warm hover:border-accent-gold group w-full max-w-[280px] sm:max-w-none sm:w-auto" data-i18n="btn_ouvir">
                             <span
                                 class="w-1.5 h-1.5 rounded-full bg-accent-red group-hover:bg-accent-redHover transition-colors"></span>
                             FALE COM UM MORTO
                         </a>
 
                         <button id="btn-trailer"
-                            class="btn-premium px-6 py-3.5 md:px-8 md:py-[max(0.75rem,2vh)] bg-wood-dark border border-wood-dark text-ink-secondary rounded-sm font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-3 hover:bg-wood-warm hover:border-accent-gold hover:text-ink-primary cursor-pointer relative z-50 w-full max-w-[280px] sm:max-w-none sm:w-auto">
+                            class="btn-premium px-6 py-3.5 md:px-8 md:py-[max(0.75rem,2vh)] bg-wood-dark border border-wood-dark text-ink-secondary rounded-sm font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-3 hover:bg-wood-warm hover:border-accent-gold hover:text-ink-primary cursor-pointer relative z-50 w-full max-w-[280px] sm:max-w-none sm:w-auto" data-i18n="btn_trailer">
                             <iconify-icon icon="solar:play-circle-linear" class="text-xl md:text-xl"></iconify-icon>
                             Trailer
                         </button>
@@ -440,14 +455,14 @@
                 <div class="hidden md:flex flex-col items-end gap-[max(2rem,min(8vh,4rem))] w-3/12 opacity-0 md:mt-[4vh] lg:mt-[6vh] md:mr-16 lg:mr-32"
                     id="hero-details">
                     <div class="text-right">
-                        <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-wood-light mb-2">Edição</div>
+                        <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-wood-light mb-2" data-i18n="hero_edicao">Edição</div>
                         <div class="font-display text-[clamp(1.5rem,3.5vh,1.875rem)] text-ink-primary font-medium">Vol.
                             01</div>
                     </div>
 
                     <div class="text-right">
-                        <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-wood-light mb-2">Status</div>
-                        <div class="flex items-center justify-end gap-2 text-ink-secondary text-sm font-light">
+                        <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-wood-light mb-2" data-i18n="hero_status">Status</div>
+                        <div class="flex items-center justify-end gap-2 text-ink-secondary text-sm font-light" data-i18n="hero_disponivel">
                             <iconify-icon icon="solar:record-circle-linear"
                                 class="text-accent-red animate-pulse"></iconify-icon>
                             A mente está disponível
@@ -457,7 +472,7 @@
                     <div class="flex flex-col items-center mt-[max(1rem,4vh)] gap-4">
                         <span
                             class="text-[10px] font-mono uppercase tracking-[0.3em] text-ink-secondary whitespace-nowrap"
-                            style="writing-mode: vertical-rl; transform: rotate(180deg);">Continue. O autor ainda não
+                            style="writing-mode: vertical-rl; transform: rotate(180deg);" data-i18n="hero_continue">Continue. O autor ainda não
                             terminou de falar.</span>
                         <div class="scroll-indicator-line"></div>
                     </div>
@@ -473,11 +488,11 @@
     <section id="section-teste-gratis"
         class="relative z-40 bg-cinematic-black py-24 lg:py-28 overflow-hidden border-t border-wood-dark/30">
         <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
-            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-accent-gold/80 mb-5">Teste grátis</div>
-            <h2 class="font-display text-4xl md:text-5xl font-bold text-ink-primary leading-tight mb-5">Converse com Dostoiévski agora</h2>
-            <p class="font-sans text-base md:text-lg text-ink-secondary font-light leading-relaxed mb-9">Ele responde em primeira pessoa sobre Crime e Castigo, como quem criou cada personagem. Faça 2 perguntas grátis e sinta como é a conversa. A completa, sem limite, é de quem tem a chave.</p>
+            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-accent-gold/80 mb-5" data-i18n="teste_eyebrow">Teste grátis</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-ink-primary leading-tight mb-5" data-i18n="teste_h2">Converse com Dostoiévski agora</h2>
+            <p class="font-sans text-base md:text-lg text-ink-secondary font-light leading-relaxed mb-9" data-i18n="teste_p">Ele responde em primeira pessoa sobre Crime e Castigo, como quem criou cada personagem. Faça 2 perguntas grátis e sinta como é a conversa. A completa, sem limite, é de quem tem a chave.</p>
             <a href="/dostoievski"
-                class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-cinematic-black bg-accent-gold rounded-sm px-8 py-4 hover:opacity-90 transition-opacity">Fazer 2 perguntas grátis</a>
+                class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-cinematic-black bg-accent-gold rounded-sm px-8 py-4 hover:opacity-90 transition-opacity" data-i18n="teste_btn">Fazer 2 perguntas grátis</a>
         </div>
     </section>
 
@@ -504,32 +519,32 @@
                     <div class="reveal-blur mb-8">
                         <div class="flex items-center gap-4">
                             <div class="h-px w-8 bg-wood-light/60"></div>
-                            <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light">A
+                            <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light" data-i18n="manifesto_eyebrow">A
                                 Revelação</span>
                         </div>
                     </div>
 
                     <h2
-                        class="font-display text-4xl md:text-5xl lg:text-[3.5rem] text-ink-primary font-medium tracking-tight mb-8 leading-[1.1] reveal-blur">
+                        class="font-display text-4xl md:text-5xl lg:text-[3.5rem] text-ink-primary font-medium tracking-tight mb-8 leading-[1.1] reveal-blur" data-i18n="manifesto_h2">
                         O silêncio<br>das páginas<br>
                         <span class="text-ink-secondary italic font-light">chegou ao fim.</span>
                     </h2>
 
                     <div class="space-y-8">
                         <p
-                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur">
+                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur" data-i18n="manifesto_p1">
                             As obras sempre estiveram aqui. Intocadas pelo tempo.<br>
                             Mas faltava algo essencial: a <span class="text-ink-primary font-medium">voz</span> por trás
                             delas.
                         </p>
                         <p
-                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur">
+                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur" data-i18n="manifesto_p2">
                             Grandes mentes nunca desapareceram.<br>
                             Elas apenas aguardavam o momento em que poderiam ser <span
                                 class="text-ink-primary font-medium">ouvidas</span> novamente.
                         </p>
                         <p
-                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur">
+                            class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light reveal-blur" data-i18n="manifesto_p3">
                             Você não está mais apenas lendo literatura.<br>
                             Você está entrando em contato com <span class="text-ink-primary font-medium">quem a
                                 escreveu.</span>
@@ -544,7 +559,7 @@
                         class="relative w-full aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] rounded-sm overflow-hidden reveal-image shadow-2xl shadow-black/50">
                         <!-- Image -->
                         <img loading="lazy" src="./assets/raw_files/platao2.webp" alt="O Autor Presente"
-                            class="absolute inset-0 w-full h-full object-cover object-center scale-110 image-parallax" />
+                            class="absolute inset-0 w-full h-full object-cover object-center scale-110 image-parallax"  data-i18n-alt="alt_autor_presente"/>
 
                         <!-- Cinematic Overlays for Depth and Shadows -->
                         <div
@@ -598,7 +613,7 @@
                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300"
                             id="play-btn-3">
                             <div
-                                class="btn-outline px-8 py-4 bg-cinematic-black/60 backdrop-blur-md border border-wood-light/50 text-ink-primary rounded-sm font-mono text-xs uppercase tracking-[0.15em] flex items-center gap-3 group-hover:bg-wood-dark group-hover:border-accent-gold transition-all duration-300 shadow-2xl">
+                                class="btn-outline px-8 py-4 bg-cinematic-black/60 backdrop-blur-md border border-wood-light/50 text-ink-primary rounded-sm font-mono text-xs uppercase tracking-[0.15em] flex items-center gap-3 group-hover:bg-wood-dark group-hover:border-accent-gold transition-all duration-300 shadow-2xl" data-i18n="how_exper">
                                 <iconify-icon icon="solar:play-circle-linear" class="text-xl"></iconify-icon>
                                 EXPERIMENTAR
                             </div>
@@ -611,13 +626,13 @@
 
                     <div class="reveal-blur-2 mb-4">
                         <h2
-                            class="font-display text-4xl md:text-5xl lg:text-[3.5rem] text-ink-primary font-medium tracking-tight leading-[1.1]">
+                            class="font-display text-4xl md:text-5xl lg:text-[3.5rem] text-ink-primary font-medium tracking-tight leading-[1.1]" data-i18n="how_h2">
                             Você não precisa mais interpretar <span class="italic text-ink-secondary">sozinho.</span>
                         </h2>
                     </div>
 
                     <p
-                        class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light mb-16 reveal-blur-2">
+                        class="font-sans text-ink-secondary text-lg md:text-xl leading-relaxed font-light mb-16 reveal-blur-2" data-i18n="how_p">
                         Agora você pode atravessar a obra com quem a escreveu.
                     </p>
 
@@ -629,7 +644,7 @@
                                 class="font-mono text-sm text-wood-light tracking-widest pt-1 transition-colors duration-300 group-hover:text-accent-gold">01</span>
                             <div>
                                 <h3
-                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]">
+                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]" data-i18n="how_step1">
                                     Escolha a mente que deseja ouvir</h3>
                             </div>
                         </div>
@@ -641,7 +656,7 @@
                                 class="font-mono text-sm text-wood-light tracking-widest pt-1 transition-colors duration-300 group-hover:text-accent-gold">02</span>
                             <div>
                                 <h3
-                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]">
+                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]" data-i18n="how_step2">
                                     Faça a pergunta que o livro deixou aberta</h3>
                             </div>
                         </div>
@@ -653,7 +668,7 @@
                                 class="font-mono text-sm text-wood-light tracking-widest pt-1 transition-colors duration-300 group-hover:text-accent-gold">03</span>
                             <div>
                                 <h3
-                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]">
+                                    class="font-display text-2xl text-ink-primary font-medium mb-2 transition-colors duration-300 group-hover:text-accent-gold group-hover:drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]" data-i18n="how_step3">
                                     Receba uma resposta que vai além da interpretação</h3>
                             </div>
                         </div>
@@ -662,7 +677,7 @@
 
                     <!-- Transition -->
                     <div class="mt-20 pt-8 border-t border-wood-dark/30 reveal-blur-2">
-                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary" data-i18n="how_trans">
                             Agora escolha qual voz você quer ouvir primeiro.
                         </p>
                     </div>
@@ -682,10 +697,10 @@
             <div class="flex flex-col items-center text-center mb-20">
                 <div class="reveal-author-header opacity-0">
                     <h2
-                        class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight mb-6 leading-tight">
+                        class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight mb-6 leading-tight" data-i18n="authors_h2">
                         Escolha a obra.<br><span class="italic text-ink-secondary">Entre na mente.</span>
                     </h2>
-                    <p class="font-sans text-ink-secondary text-lg font-light max-w-xl mx-auto">
+                    <p class="font-sans text-ink-secondary text-lg font-light max-w-xl mx-auto" data-i18n="authors_p">
                         Escolha um volume. Você recebe um PDF de apoio à leitura e acesso vitalício à conversa com uma IA inspirada no autor.
                     </p>
                 </div>
@@ -699,7 +714,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Fyodor Dostoevsky.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Crime e Castigo" />
+                            alt="Crime e Castigo"  data-i18n-alt="book_crime"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -712,13 +727,13 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_crime">
                                     Crime e Castigo</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Fyodor
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_dostoievski">Fyodor
                                     Dostoevsky</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_crime">
                                     Você consegue conviver com um crime que só você sabe que cometeu?
                                 </p>
                                 <div class="w-full">
@@ -727,7 +742,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/aa9ca33a-65ef-4a05-9924-572ee311b126" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -742,7 +757,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Fyodor Dostoevsky 2.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Os Demônios" />
+                            alt="Os Demônios"  data-i18n-alt="book_demonios"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -755,20 +770,20 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_demonios">
                                     Os Demônios</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Fyodor
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_dostoievski">Fyodor
                                     Dostoevsky</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_demonios">
                                     Algumas ideias não libertam. Elas corrompem tudo ao seu redor.
                                 </p>
                                 <div class="w-full">
                                     <span
-                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center">Em breve</span>
+                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center" data-i18n="em_breve">Em breve</span>
                                     <a href="mailto:eu@cassiopereira.com?subject=Quero%20ser%20avisado%3A%20Os%20Dem%C3%B4nios&body=Quero%20ser%20avisado%20quando%20Os%20Dem%C3%B4nios%20estiver%20dispon%C3%ADvel."
-                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors">Avise-me quando lançar</a>
+                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors" data-i18n-href="mailto_demonios" data-i18n="avise_me">Avise-me quando lançar</a>
                                 </div>
                             </div>
                         </div>
@@ -780,7 +795,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Platão.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="A República" />
+                            alt="A República"  data-i18n-alt="book_republica"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -793,12 +808,12 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_republica">
                                     A República</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Platão</span>
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_platao">Platão</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_republica">
                                     E se tudo o que você acredita sobre justiça estiver errado?
                                 </p>
                                 <div class="w-full">
@@ -807,7 +822,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/8dcebca0-5e1a-4f49-9ed0-5ef2640a048c" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -822,7 +837,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Platão 2.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="O Banquete" />
+                            alt="O Banquete"  data-i18n-alt="book_banquete"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -835,19 +850,19 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_banquete">
                                     O Banquete</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Platão</span>
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_platao">Platão</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_banquete">
                                     O que realmente está por trás do desejo que você sente?
                                 </p>
                                 <div class="w-full">
                                     <span
-                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center">Em breve</span>
+                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center" data-i18n="em_breve">Em breve</span>
                                     <a href="mailto:eu@cassiopereira.com?subject=Quero%20ser%20avisado%3A%20O%20Banquete&body=Quero%20ser%20avisado%20quando%20O%20Banquete%20estiver%20dispon%C3%ADvel."
-                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors">Avise-me quando lançar</a>
+                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors" data-i18n-href="mailto_banquete" data-i18n="avise_me">Avise-me quando lançar</a>
                                 </div>
                             </div>
                         </div>
@@ -859,7 +874,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Dante Alighieri.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="A Divina Comédia" />
+                            alt="A Divina Comédia"  data-i18n-alt="book_divina"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -872,20 +887,20 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_divina">
                                     A Divina Comédia</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Dante
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_dante">Dante
                                     Alighieri</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_divina">
                                     Você teria coragem de encarar tudo o que existe dentro de você?
                                 </p>
                                 <div class="w-full">
                                     <span
-                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center">Em breve</span>
+                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center" data-i18n="em_breve">Em breve</span>
                                     <a href="mailto:eu@cassiopereira.com?subject=Quero%20ser%20avisado%3A%20A%20Divina%20Com%C3%A9dia&body=Quero%20ser%20avisado%20quando%20A%20Divina%20Com%C3%A9dia%20estiver%20dispon%C3%ADvel."
-                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors">Avise-me quando lançar</a>
+                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors" data-i18n-href="mailto_divina" data-i18n="avise_me">Avise-me quando lançar</a>
                                 </div>
                             </div>
                         </div>
@@ -897,7 +912,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Homero.webp"
                             class="absolute inset-0 w-full h-full object-cover object-top scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Ilíada" />
+                            alt="Ilíada"  data-i18n-alt="book_iliada"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -910,12 +925,12 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_iliada">
                                     Ilíada</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Homero</span>
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_homero">Homero</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_iliada">
                                     Até onde você iria se sua honra fosse colocada em jogo?
                                 </p>
                                 <div class="w-full">
@@ -924,7 +939,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/1f060c4d-df64-4499-a167-1ce11ba73914" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -939,7 +954,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Miguel de Cervantes.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Dom Quixote" />
+                            alt="Dom Quixote"  data-i18n-alt="book_quixote"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -952,13 +967,13 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_quixote">
                                     Dom Quixote</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Miguel
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_cervantes">Miguel
                                     de Cervantes</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_quixote">
                                     E se a sua visão de mundo fosse apenas uma ilusão bem construída?
                                 </p>
                                 <div class="w-full">
@@ -967,7 +982,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/49ea0fe8-7aa4-4094-af61-192b038b215b" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -982,7 +997,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Leo Tosltoy.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Anna Karenina" />
+                            alt="Anna Karenina"  data-i18n-alt="book_anna"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -995,13 +1010,13 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_anna">
                                     Anna Karenina</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Leo
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_tolstoi">Leo
                                     Tolstoy</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_anna">
                                     Algumas escolhas não têm volta — e ainda assim você as faz.
                                 </p>
                                 <div class="w-full">
@@ -1010,7 +1025,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/677484e7-2dc8-453a-8455-ba51c8fc7aeb" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -1025,7 +1040,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/Gustave Flaubert.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="Madame Bovary" />
+                            alt="Madame Bovary"  data-i18n-alt="book_bovary"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -1038,20 +1053,20 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_bovary">
                                     Madame Bovary</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">Gustave
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_flaubert">Gustave
                                     Flaubert</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_bovary">
                                     O que acontece quando a vida real nunca é suficiente?
                                 </p>
                                 <div class="w-full">
                                     <span
-                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center">Em breve</span>
+                                        class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-gold/80 border border-accent-gold/40 rounded-sm px-4 w-full min-h-[72px] flex items-center justify-center" data-i18n="em_breve">Em breve</span>
                                     <a href="mailto:eu@cassiopereira.com?subject=Quero%20ser%20avisado%3A%20Madame%20Bovary&body=Quero%20ser%20avisado%20quando%20Madame%20Bovary%20estiver%20dispon%C3%ADvel."
-                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors">Avise-me quando lançar</a>
+                                        class="mt-3 block text-center font-sans text-xs text-ink-secondary/80 underline underline-offset-4 hover:text-accent-gold transition-colors" data-i18n-href="mailto_bovary" data-i18n="avise_me">Avise-me quando lançar</a>
                                 </div>
                             </div>
                         </div>
@@ -1063,7 +1078,7 @@
                     <div class="absolute inset-0 rounded-sm overflow-hidden bg-cinematic-dark">
                         <img loading="lazy" src="./assets/raw_files/José Ortega y Gasset.webp"
                             class="absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] opacity-70 group-hover:opacity-100"
-                            alt="A Rebelião das Massas" />
+                            alt="A Rebelião das Massas"  data-i18n-alt="book_rebeliao"/>
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/40 to-transparent opacity-100 transition-opacity duration-700 group-hover:opacity-80">
                         </div>
@@ -1076,13 +1091,13 @@
                             class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-end h-full">
                             <div class="mt-auto">
                                 <h3
-                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]">
+                                    class="font-display text-2xl md:text-3xl text-ink-primary font-medium mb-1 group-hover:text-accent-gold transition-colors duration-500 group-hover:drop-shadow-[0_0_15px_rgba(194,169,106,0.4)]" data-i18n="book_rebeliao">
                                     A Rebelião das Massas</h3>
                                 <span
-                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block">José
+                                    class="font-mono text-[10px] uppercase tracking-widest text-accent-gold/80 mb-3 block" data-i18n="author_ortega">José
                                     Ortega y Gasset</span>
                                 <p
-                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start">
+                                    class="font-sans text-sm text-ink-secondary font-light mb-6 opacity-80 group-hover:opacity-100 transition-opacity duration-500 min-h-[48px] flex items-start" data-i18n="tag_rebeliao">
                                     Você pensa por si mesmo — ou pensa o que todos pensam?
                                 </p>
                                 <div class="w-full">
@@ -1091,7 +1106,7 @@
                                         <span class="text-accent-gold text-base font-medium">R$ 19,90</span>
                                     </p>
                                     <a href="https://pay.kirvano.com/7e1ec2f5-95dd-4669-ad95-474d00c2a059" target="_blank"
-                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500">
+                                        class="btn-premium min-h-[72px] text-center px-6 py-4 w-full bg-wood-dark/60 backdrop-blur-md border border-wood-light/30 text-ink-primary rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 group-hover:bg-accent-gold group-hover:text-cinematic-black group-hover:border-accent-gold transition-all duration-500" data-i18n="buy_volume">
                                         <iconify-icon icon="solar:chat-round-dots-linear" class="text-lg"></iconify-icon>
                                         Comprar este volume
                                     </a>
@@ -1114,13 +1129,13 @@
             <div class="flex flex-col items-start mb-16 reveal-testimonial-header opacity-0">
                 <div class="flex items-center gap-4 mb-4">
                     <div class="h-px w-8 bg-wood-light/60"></div>
-                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light">Relatos Reais</span>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light" data-i18n="testim_eyebrow">Relatos Reais</span>
                 </div>
                 <h2
-                    class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight leading-tight max-w-4xl">
+                    class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight leading-tight max-w-4xl" data-i18n="testim_h2">
                     Você não é o único que achou que o <span class="italic text-ink-secondary">problema era você.</span>
                 </h2>
-                <p class="font-sans text-ink-secondary text-lg md:text-xl font-light mt-6 max-w-2xl">
+                <p class="font-sans text-ink-secondary text-lg md:text-xl font-light mt-6 max-w-2xl" data-i18n="testim_sub">
                     Até descobrir que nunca foi falta de inteligência, era falta de acesso à mente do autor.
                 </p>
             </div>
@@ -1137,17 +1152,17 @@
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Rafael</span>
                     </div>
                     <div class="testim-copy font-sans text-ink-primary font-light">
-                        <p class="font-medium text-ink-primary">“Eu achava que não era inteligente o suficiente.”</p>
-                        <p>Eu tinha Crime e Castigo parado há anos. Já tinha tentado ler duas vezes e sempre desistia no
+                        <p class="font-medium text-ink-primary" data-i18n="raf_q">“Eu achava que não era inteligente o suficiente.”</p>
+                        <p data-i18n="raf_p1">Eu tinha Crime e Castigo parado há anos. Já tinha tentado ler duas vezes e sempre desistia no
                             meio.</p>
-                        <p>Não era falta de interesse.<br>Era como se eu estivesse do lado de fora do livro.</p>
+                        <p data-i18n="raf_p2">Não era falta de interesse.<br>Era como se eu estivesse do lado de fora do livro.</p>
                         <details class="testim-more">
-                            <summary>Ler relato completo</summary>
-                        <p>Quando comecei a usar isso, foi a primeira vez que senti que estava entrando no que o autor
+                            <summary data-i18n="raf_more">Ler relato completo</summary>
+                        <p data-i18n="raf_p3">Quando comecei a usar isso, foi a primeira vez que senti que estava entrando no que o autor
                             realmente quis dizer.</p>
-                        <p>E, sinceramente...pelo preço e nível de acesso que você tem, não faz sentido isso existir
+                        <p data-i18n="raf_p4">E, sinceramente...pelo preço e nível de acesso que você tem, não faz sentido isso existir
                             desse jeito.</p>
-                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]">Hoje eu não
+                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]" data-i18n="raf_p5">Hoje eu não
                             estou só lendo, eu estou dentro da mente dele.</p>
                         </details>
                     </div>
@@ -1162,11 +1177,11 @@
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Mariana</span>
                     </div>
                     <div class="testim-copy font-sans text-ink-primary font-light">
-                        <p class="font-medium text-ink-primary">“Eu lia… mas não atravessava o livro.”</p>
-                        <p>Sempre achei esses autores muito difíceis. Eu passava pelas páginas, mas era como se tudo
+                        <p class="font-medium text-ink-primary" data-i18n="mar_q">“Eu lia… mas não atravessava o livro.”</p>
+                        <p data-i18n="mar_p1">Sempre achei esses autores muito difíceis. Eu passava pelas páginas, mas era como se tudo
                             ficasse na superfície.</p>
-                        <p>Quando comecei a ‘conversar’ com o autor, tudo mudou.</p>
-                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]">Parece que
+                        <p data-i18n="mar_p2">Quando comecei a ‘conversar’ com o autor, tudo mudou.</p>
+                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]" data-i18n="mar_p3">Parece que
                             eu finalmente atravessei o texto e cheguei onde ele pensava.</p>
                     </div>
                 </div>
@@ -1180,11 +1195,11 @@
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Lucas</span>
                     </div>
                     <div class="testim-copy font-sans text-ink-primary font-light">
-                        <p class="font-medium text-ink-primary">“Sempre parecia que tinha algo entre mim e o autor.”</p>
-                        <p>Eu tinha vários livros bons que nunca consegui terminar. Não era falta de interesse era como
+                        <p class="font-medium text-ink-primary" data-i18n="luc_q">“Sempre parecia que tinha algo entre mim e o autor.”</p>
+                        <p data-i18n="luc_p1">Eu tinha vários livros bons que nunca consegui terminar. Não era falta de interesse era como
                             se existisse uma barreira invisível.</p>
-                        <p>Quando usei isso, foi a primeira vez que essa barreira desapareceu.</p>
-                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]">Eu não
+                        <p data-i18n="luc_p2">Quando usei isso, foi a primeira vez que essa barreira desapareceu.</p>
+                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]" data-i18n="luc_p3">Eu não
                             estava mais tentando entender de fora. Eu estava lá dentro.</p>
                     </div>
                 </div>
@@ -1198,11 +1213,11 @@
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Fernanda</span>
                     </div>
                     <div class="testim-copy font-sans text-ink-primary font-light">
-                        <p class="font-medium text-ink-primary">“O que mais me surpreendeu não foi a clareza.”</p>
-                        <p>Foi a sensação de não estar mais sozinha tentando interpretar.</p>
-                        <p>Coisas que antes pareciam confusas começaram a fazer sentido rápido, mas não porque ficaram
+                        <p class="font-medium text-ink-primary" data-i18n="fer_q">“O que mais me surpreendeu não foi a clareza.”</p>
+                        <p data-i18n="fer_p1">Foi a sensação de não estar mais sozinha tentando interpretar.</p>
+                        <p data-i18n="fer_p2">Coisas que antes pareciam confusas começaram a fazer sentido rápido, mas não porque ficaram
                             mais simples.</p>
-                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]">E sim
+                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]" data-i18n="fer_p3">E sim
                             porque alguém estava finalmente me guiando por dentro daquilo.</p>
                     </div>
                 </div>
@@ -1216,10 +1231,10 @@
                         <span class="font-display text-ink-secondary tracking-wide text-sm">Diego</span>
                     </div>
                     <div class="testim-copy font-sans text-ink-primary font-light">
-                        <p class="font-medium text-ink-primary">“Eu achava que o problema era comigo.”</p>
-                        <p>Eu realmente acreditava que não tinha capacidade pra entender esse tipo de obra.</p>
-                        <p>Depois que comecei a usar, percebi que não era isso.</p>
-                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]">Eu só nunca
+                        <p class="font-medium text-ink-primary" data-i18n="die_q">“Eu achava que o problema era comigo.”</p>
+                        <p data-i18n="die_p1">Eu realmente acreditava que não tinha capacidade pra entender esse tipo de obra.</p>
+                        <p data-i18n="die_p2">Depois que comecei a usar, percebi que não era isso.</p>
+                        <p class="font-medium text-ink-primary drop-shadow-[0_0_10px_rgba(232,230,227,0.4)]" data-i18n="die_p3">Eu só nunca
                             tinha tido acesso à mente de quem escreveu.</p>
                     </div>
                 </div>
@@ -1228,11 +1243,11 @@
             <!-- Navigation Controls -->
             <div class="flex justify-end gap-3 mt-4 pr-6 md:pr-12 lg:pr-16 reveal-testimonial-header opacity-0">
                 <button id="testim-prev" type="button" aria-label="Depoimento anterior"
-                    class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-cinematic-dark/80 border border-wood-light/30 flex items-center justify-center text-ink-secondary hover:bg-wood-dark hover:border-wood-light/50 hover:text-ink-primary transition-all duration-300">
+                    class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-cinematic-dark/80 border border-wood-light/30 flex items-center justify-center text-ink-secondary hover:bg-wood-dark hover:border-wood-light/50 hover:text-ink-primary transition-all duration-300" data-i18n-aria="aria_prev">
                     <iconify-icon icon="solar:arrow-left-linear" class="text-lg md:text-xl"></iconify-icon>
                 </button>
                 <button id="testim-next" type="button" aria-label="Próximo depoimento"
-                    class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-ink-primary flex items-center justify-center text-cinematic-black hover:bg-white hover:scale-105 transition-all duration-300 shadow-lg">
+                    class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-ink-primary flex items-center justify-center text-cinematic-black hover:bg-white hover:scale-105 transition-all duration-300 shadow-lg" data-i18n-aria="aria_next">
                     <iconify-icon icon="solar:arrow-right-linear" class="text-lg md:text-xl"></iconify-icon>
                 </button>
             </div>
@@ -1240,11 +1255,11 @@
             <!-- Footer Message -->
             <div
                 class="mt-24 flex flex-col items-start md:items-center md:text-center reveal-testimonial-header opacity-0">
-                <p class="font-sans text-ink-secondary text-lg md:text-xl font-light">
+                <p class="font-sans text-ink-secondary text-lg md:text-xl font-light" data-i18n="testim_close1">
                     Em algum momento, todos eles acharam que o problema era deles.
                 </p>
                 <p
-                    class="font-display text-3xl md:text-4xl text-ink-primary font-medium mt-4 drop-shadow-[0_0_15px_rgba(232,230,227,0.3)]">
+                    class="font-display text-3xl md:text-4xl text-ink-primary font-medium mt-4 drop-shadow-[0_0_15px_rgba(232,230,227,0.3)]" data-i18n="testim_close2">
                     Não era.
                 </p>
             </div>
@@ -1267,14 +1282,14 @@
             <div class="flex flex-col items-center text-center mb-20 reveal-comparative opacity-0">
                 <div class="flex items-center gap-4 mb-6">
                     <div class="h-px w-8 bg-wood-light/60"></div>
-                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light">O Valor</span>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-wood-light" data-i18n="comp_eyebrow">O Valor</span>
                     <div class="h-px w-8 bg-wood-light/60"></div>
                 </div>
                 <h2
-                    class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight leading-tight">
+                    class="font-display text-4xl md:text-5xl lg:text-[4rem] text-ink-primary font-medium tracking-tight leading-tight" data-i18n="comp_h2">
                     O Fim da Leitura <span class="italic text-ink-secondary">Solitária</span>
                 </h2>
-                <p class="font-sans text-ink-secondary text-lg font-light mt-4">
+                <p class="font-sans text-ink-secondary text-lg font-light mt-4" data-i18n="comp_sub">
                     Agora você não lê autores. Você conversa com eles.
                 </p>
             </div>
@@ -1286,7 +1301,7 @@
                 <div
                     class="reveal-comparative opacity-0 bg-cinematic-dark/50 border border-wood-dark/20 rounded-sm p-10 md:p-14 flex flex-col justify-start h-full">
                     <h3
-                        class="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary mb-10 flex items-center gap-3 opacity-60">
+                        class="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary mb-10 flex items-center gap-3 opacity-60" data-i18n="comp_left_h3">
                         <iconify-icon icon="solar:book-linear" class="text-lg"></iconify-icon>
                         Lendo Sozinho
                     </h3>
@@ -1296,7 +1311,7 @@
                             <iconify-icon icon="solar:close-circle-linear"
                                 class="text-xl text-ink-secondary opacity-40 shrink-0 mt-0.5"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1">Você lê, mas não
+                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1" data-i18n="comp_left1">Você lê, mas não
                                     entende.
                                 </h4>
                             </div>
@@ -1305,7 +1320,7 @@
                             <iconify-icon icon="solar:close-circle-linear"
                                 class="text-xl text-ink-secondary opacity-40 shrink-0 mt-0.5"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1">Você interpreta,
+                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1" data-i18n="comp_left2">Você interpreta,
                                     dentro da própria ignorância.
                                 </h4>
                             </div>
@@ -1314,7 +1329,7 @@
                             <iconify-icon icon="solar:close-circle-linear"
                                 class="text-xl text-ink-secondary opacity-40 shrink-0 mt-0.5"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1">Você termina o livro…
+                                <h4 class="font-display text-xl text-ink-primary opacity-80 mb-1" data-i18n="comp_left3">Você termina o livro…
                                     e continua sozinho.
                                 </h4>
                             </div>
@@ -1336,7 +1351,7 @@
                     </div>
 
                     <h3
-                        class="font-mono text-xs uppercase tracking-[0.2em] text-accent-gold mb-10 flex items-center gap-3 drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]">
+                        class="font-mono text-xs uppercase tracking-[0.2em] text-accent-gold mb-10 flex items-center gap-3 drop-shadow-[0_0_10px_rgba(194,169,106,0.3)]" data-i18n="comp_right_h3">
                         <iconify-icon icon="solar:stars-minimalistic-linear" class="text-lg"></iconify-icon>
                         Com o autor
                     </h3>
@@ -1346,7 +1361,7 @@
                             <iconify-icon icon="solar:check-circle-bold"
                                 class="text-xl text-accent-gold shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(194,169,106,0.6)]"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary mb-1">A mente do autor, disponível para
+                                <h4 class="font-display text-xl text-ink-primary mb-1" data-i18n="comp_right1">A mente do autor, disponível para
                                     você</h4>
                             </div>
                         </li>
@@ -1354,7 +1369,7 @@
                             <iconify-icon icon="solar:check-circle-bold"
                                 class="text-xl text-accent-gold shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(194,169,106,0.6)]"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary mb-1">Você confronta e recebe respostas
+                                <h4 class="font-display text-xl text-ink-primary mb-1" data-i18n="comp_right2">Você confronta e recebe respostas
                                 </h4>
                             </div>
                         </li>
@@ -1362,7 +1377,7 @@
                             <iconify-icon icon="solar:check-circle-bold"
                                 class="text-xl text-accent-gold shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(194,169,106,0.6)]"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary mb-1">Nenhuma ideia permanece obscura
+                                <h4 class="font-display text-xl text-ink-primary mb-1" data-i18n="comp_right3">Nenhuma ideia permanece obscura
                                 </h4>
                             </div>
                         </li>
@@ -1370,7 +1385,7 @@
                             <iconify-icon icon="solar:check-circle-bold"
                                 class="text-xl text-accent-gold shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(194,169,106,0.6)]"></iconify-icon>
                             <div>
-                                <h4 class="font-display text-xl text-ink-primary mb-1">O pensamento original, sem
+                                <h4 class="font-display text-xl text-ink-primary mb-1" data-i18n="comp_right4">O pensamento original, sem
                                     simplificação</h4>
                             </div>
                         </li>
@@ -1380,7 +1395,7 @@
 
             <!-- Fechamento -->
             <div class="text-center reveal-comparative opacity-0">
-                <p class="font-display text-2xl md:text-3xl text-ink-secondary font-light italic">
+                <p class="font-display text-2xl md:text-3xl text-ink-secondary font-light italic" data-i18n="comp_quote">
                     "Você não recebe um produto.<br class="hidden md:block">
                     <span class="text-ink-primary font-medium not-italic text-3xl md:text-4xl mt-2 inline-block">Você
                         entra em uma mente que nunca deixou de existir."</span>
@@ -1762,6 +1777,63 @@
             document.getElementById('testim-next').addEventListener('click', () => scrollCard(1));
         })();
     </script>
+
+    <!-- ENM-I18N -->
+    <script>
+    // Seletor de idioma PT/ES (mesmo padrao do site da CVP): troca os textos
+    // na mesma pagina, lembra a escolha e propaga para as paginas dos autores.
+    const ENM_ES = {"nav_menu": "Menú", "nav_inicio": "Inicio", "nav_como": "Cómo funciona", "nav_volumes": "Volúmenes", "nav_testim": "Testimonios", "hero_badge": "Biblioteca Viva", "hero_title": "Lee clásicos<br><span class=\"text-outline-ink opacity-80\">conversando</span> con los<br>autores que los escribieron.", "hero_desc": "Entra en grandes obras de la literatura con una experiencia que responde tus dudas, ilumina los pasajes difíciles y transforma la lectura en un diálogo vivo con el autor.", "hero_edicao": "Edición", "hero_status": "Estado", "hero_disponivel": "La mente está disponible", "hero_continue": "Continúa. El autor aún no ha terminado de hablar.", "teste_eyebrow": "Prueba gratis", "teste_h2": "Conversa con Dostoievski ahora", "teste_p": "Responde en primera persona sobre Crimen y castigo, como quien creó a cada personaje. Haz 2 preguntas gratis y siente cómo es la conversación. La completa, sin límites, es para quien tiene la clave.", "teste_btn": "Hacer 2 preguntas gratis", "manifesto_eyebrow": "La revelación", "manifesto_h2": "El silencio<br>de las páginas<br><span class=\"text-ink-secondary italic font-light\">llegó a su fin.</span>", "manifesto_p1": "Las obras siempre estuvieron aquí. Intocadas por el tiempo.<br>Pero faltaba algo esencial: la <span class=\"text-ink-primary font-medium\">voz</span> detrás de ellas.", "manifesto_p2": "Las grandes mentes nunca desaparecieron.<br>Solo esperaban el momento en que podrían ser <span class=\"text-ink-primary font-medium\">escuchadas</span> de nuevo.", "manifesto_p3": "Ya no estás solo leyendo literatura.<br>Estás entrando en contacto con <span class=\"text-ink-primary font-medium\">quien la escribió.</span>", "how_h2": "Ya no necesitas interpretar <span class=\"italic text-ink-secondary\">solo.</span>", "how_p": "Ahora puedes atravesar la obra con quien la escribió.", "how_step1": "Elige la mente que quieres escuchar", "how_step2": "Haz la pregunta que el libro dejó abierta", "how_step3": "Recibe una respuesta que va más allá de la interpretación", "how_trans": "Ahora elige qué voz quieres escuchar primero.", "authors_h2": "Elige la obra.<br><span class=\"italic text-ink-secondary\">Entra en la mente.</span>", "authors_p": "Elige un volumen. Recibes un PDF de apoyo para la lectura y acceso de por vida a la conversación con una IA inspirada en el autor.", "book_crime": "Crimen y castigo", "author_dostoievski": "Fiódor Dostoievski", "tag_crime": "¿Puedes convivir con un crimen que solo tú sabes que cometiste?", "book_demonios": "Los demonios", "tag_demonios": "Algunas ideas no liberan. Lo corrompen todo a su alrededor.", "book_republica": "La República", "author_platao": "Platón", "tag_republica": "¿Y si todo lo que crees sobre la justicia estuviera equivocado?", "book_banquete": "El banquete", "tag_banquete": "¿Qué hay realmente detrás del deseo que sientes?", "book_divina": "La divina comedia", "author_dante": "Dante Alighieri", "tag_divina": "¿Tendrías el valor de enfrentar todo lo que existe dentro de ti?", "book_iliada": "Ilíada", "author_homero": "Homero", "tag_iliada": "¿Hasta dónde llegarías si tu honor estuviera en juego?", "book_quixote": "Don Quijote", "author_cervantes": "Miguel de Cervantes", "tag_quixote": "¿Y si tu visión del mundo fuera solo una ilusión bien construida?", "book_anna": "Ana Karenina", "author_tolstoi": "León Tolstói", "tag_anna": "Algunas decisiones no tienen vuelta atrás, y aun así las tomas.", "book_bovary": "Madame Bovary", "author_flaubert": "Gustave Flaubert", "tag_bovary": "¿Qué pasa cuando la vida real nunca es suficiente?", "book_rebeliao": "La rebelión de las masas", "author_ortega": "José Ortega y Gasset", "tag_rebeliao": "¿Piensas por ti mismo, o piensas lo que todos piensan?", "em_breve": "Muy pronto", "avise_me": "Avísame cuando salga", "testim_eyebrow": "Historias reales", "testim_h2": "No eres el único que pensó que el <span class=\"italic text-ink-secondary\">problema eras tú.</span>", "testim_sub": "Hasta descubrir que nunca fue falta de inteligencia: era falta de acceso a la mente del autor.", "raf_q": "“Pensaba que no era lo bastante inteligente.”", "raf_p1": "Tenía Crimen y castigo abandonado desde hacía años. Ya había intentado leerlo dos veces y siempre lo dejaba a la mitad.", "raf_p2": "No era falta de interés.<br>Era como si estuviera fuera del libro.", "raf_more": "Leer la historia completa", "raf_p3": "Cuando empecé a usar esto, fue la primera vez que sentí que estaba entrando en lo que el autor realmente quiso decir.", "raf_p4": "Y, sinceramente... por el precio y el nivel de acceso que tienes, no tiene sentido que esto exista así.", "raf_p5": "Hoy no estoy solo leyendo: estoy dentro de su mente.", "mar_q": "“Leía… pero no atravesaba el libro.”", "mar_p1": "Siempre me parecieron muy difíciles estos autores. Pasaba las páginas, pero era como si todo se quedara en la superficie.", "mar_p2": "Cuando empecé a ‘conversar’ con el autor, todo cambió.", "mar_p3": "Es como si por fin hubiera atravesado el texto y llegado hasta donde él pensaba.", "luc_q": "“Siempre parecía que había algo entre el autor y yo.”", "luc_p1": "Tenía varios libros buenos que nunca logré terminar. No era falta de interés: era como si existiera una barrera invisible.", "luc_p2": "Cuando usé esto, fue la primera vez que esa barrera desapareció.", "luc_p3": "Ya no estaba tratando de entender desde fuera. Estaba ahí dentro.", "fer_q": "“Lo que más me sorprendió no fue la claridad.”", "fer_p1": "Fue la sensación de ya no estar sola tratando de interpretar.", "fer_p2": "Cosas que antes parecían confusas empezaron a tener sentido rápido, pero no porque se volvieran más simples.", "fer_p3": "Sino porque alguien por fin me estaba guiando por dentro de aquello.", "die_q": "“Pensaba que el problema era yo.”", "die_p1": "De verdad creía que no tenía la capacidad de entender este tipo de obra.", "die_p2": "Después de empezar a usarlo, me di cuenta de que no era eso.", "die_p3": "Solo que nunca había tenido acceso a la mente de quien lo escribió.", "testim_close1": "En algún momento, todos pensaron que el problema era de ellos.", "testim_close2": "No lo era.", "comp_eyebrow": "El valor", "comp_h2": "El fin de la lectura <span class=\"italic text-ink-secondary\">solitaria</span>", "comp_sub": "Ahora no lees autores. Conversas con ellos.", "comp_left1": "Lees, pero no entiendes.", "comp_left2": "Interpretas desde tu propia ignorancia.", "comp_left3": "Terminas el libro… y sigues solo.", "comp_right1": "La mente del autor, disponible para ti", "comp_right2": "Confrontas y recibes respuestas", "comp_right3": "Ninguna idea permanece oscura", "comp_right4": "El pensamiento original, sin simplificación", "comp_quote": "\"No recibes un producto.<br class=\"hidden md:block\"><span class=\"text-ink-primary font-medium not-italic text-3xl md:text-4xl mt-2 inline-block\">Entras en una mente que nunca dejó de existir.\"</span>", "btn_ouvir": "\n                            <span\n                                class=\"w-1.5 h-1.5 rounded-full bg-accent-red group-hover:bg-accent-redHover transition-colors\"></span>\n                            HABLA CON UN MUERTO\n                        ", "btn_trailer": "\n                            <iconify-icon icon=\"solar:play-circle-linear\" class=\"text-xl md:text-xl\"></iconify-icon>\n                            Tráiler\n                        ", "how_exper": "\n                                <iconify-icon icon=\"solar:play-circle-linear\" class=\"text-xl\"></iconify-icon>\n                                PROBAR\n                            ", "buy_volume": "\n                                        <iconify-icon icon=\"solar:chat-round-dots-linear\" class=\"text-lg\"></iconify-icon>\n                                        Comprar este volumen\n                                    ", "comp_left_h3": "\n                        <iconify-icon icon=\"solar:book-linear\" class=\"text-lg\"></iconify-icon>\n                        Leyendo solo\n                    ", "comp_right_h3": "\n                        <iconify-icon icon=\"solar:stars-minimalistic-linear\" class=\"text-lg\"></iconify-icon>\n                        Con el autor\n                    "};
+    const ENM_ES_ALT = {"book_crime": "Crimen y castigo", "book_demonios": "Los demonios", "book_republica": "La República", "book_banquete": "El banquete", "book_divina": "La divina comedia", "book_iliada": "Ilíada", "book_quixote": "Don Quijote", "book_anna": "Ana Karenina", "book_bovary": "Madame Bovary", "book_rebeliao": "La rebelión de las masas", "alt_autor_presente": "El autor presente"};
+    const ENM_ES_ARIA = {"nav_label": "Navegación principal", "aria_prev": "Testimonio anterior", "aria_next": "Testimonio siguiente"};
+    const ENM_ES_HREF = {"mailto_demonios": "mailto:eu@cassiopereira.com?subject=Quiero%20que%20me%20avisen%3A%20Los%20demonios&body=Quiero%20que%20me%20avisen%20cuando%20Los%20demonios%20est%C3%A9%20disponible.", "mailto_banquete": "mailto:eu@cassiopereira.com?subject=Quiero%20que%20me%20avisen%3A%20El%20banquete&body=Quiero%20que%20me%20avisen%20cuando%20El%20banquete%20est%C3%A9%20disponible.", "mailto_divina": "mailto:eu@cassiopereira.com?subject=Quiero%20que%20me%20avisen%3A%20La%20divina%20comedia&body=Quiero%20que%20me%20avisen%20cuando%20La%20divina%20comedia%20est%C3%A9%20disponible.", "mailto_bovary": "mailto:eu@cassiopereira.com?subject=Quiero%20que%20me%20avisen%3A%20Madame%20Bovary&body=Quiero%20que%20me%20avisen%20cuando%20Madame%20Bovary%20est%C3%A9%20disponible."};
+    const ENM_META = { pt: {"title": "Converse com Dostoiévski, Platão e os grandes autores | Eles Não Morreram", "desc": "Converse com Dostoiévski, Platão, Homero, Cervantes, Ortega e Tolstói sobre os clássicos que escreveram. Faça 2 perguntas grátis a um autor."}, es: {"title": "Conversa con Dostoievski, Platón y los grandes autores | Eles Não Morreram", "desc": "Conversa con Dostoievski, Platón, Homero, Cervantes, Ortega y Tolstói sobre los clásicos que escribieron. Haz 2 preguntas gratis a un autor."} };
+    const ENM_PT = {}, ENM_PT_ALT = {}, ENM_PT_ARIA = {}, ENM_PT_HREF = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { ENM_PT[el.dataset.i18n] = el.innerHTML; });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { ENM_PT_ALT[el.dataset.i18nAlt] = el.getAttribute('alt'); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { ENM_PT_ARIA[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+    document.querySelectorAll('[data-i18n-href]').forEach(el => { ENM_PT_HREF[el.dataset.i18nHref] = el.getAttribute('href'); });
+    const ENM_AUTORES = ['dostoievski','platao','homero','cervantes','ortega','tolstoi'];
+    function enmPropaga(lang){ ENM_AUTORES.forEach(s => { try { localStorage.setItem('enm_idioma_' + s, lang); } catch(e){} }); }
+    function enmSetMeta(lang){
+        const m = ENM_META[lang]; if (!m) return;
+        document.title = m.title;
+        const set = (sel, val) => { const n = document.querySelector(sel); if (n) n.setAttribute('content', val); };
+        set('meta[name="description"]', m.desc);
+        set('meta[property="og:title"]', m.title);
+        set('meta[property="og:description"]', m.desc);
+        set('meta[name="twitter:title"]', m.title);
+        set('meta[name="twitter:description"]', m.desc);
+    }
+    function setLang(lang, save){
+        const dict = lang === 'es' ? ENM_ES : ENM_PT;
+        const dAlt = lang === 'es' ? ENM_ES_ALT : ENM_PT_ALT;
+        const dAria = lang === 'es' ? ENM_ES_ARIA : ENM_PT_ARIA;
+        const dHref = lang === 'es' ? ENM_ES_HREF : ENM_PT_HREF;
+        document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v !== undefined) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = dAlt[el.dataset.i18nAlt]; if (v !== undefined) el.setAttribute('alt', v); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = dAria[el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v); });
+        document.querySelectorAll('[data-i18n-href]').forEach(el => { const v = dHref[el.dataset.i18nHref]; if (v !== undefined) el.setAttribute('href', v); });
+        document.documentElement.lang = lang === 'es' ? 'es' : 'pt-BR';
+        enmSetMeta(lang);
+        document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        if (save) { try { localStorage.setItem('enm-lang', lang); } catch(e){} }
+        enmPropaga(lang);
+    }
+    const enmLangsEl = document.getElementById('langs');
+    if (enmLangsEl) enmLangsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang, true); });
+    let enmSaved = null;
+    try { enmSaved = localStorage.getItem('enm-lang'); } catch(e){}
+    if (enmSaved === 'es' || enmSaved === 'pt') { setLang(enmSaved, false); }
+    else {
+        fetch('/cdn-cgi/trace').then(r => r.text()).then(t => {
+            const m = t.match(/loc=([A-Z]{2})/); if (!m) return;
+            const ES_PAIS = ['MX','AR','CO','PE','CL','VE','EC','GT','CU','BO','DO','PY','HN','SV','NI','CR','PA','UY','ES','PR','GQ'];
+            if (ES_PAIS.includes(m[1])) setLang('es', false);
+        }).catch(() => {});
+    }
+    </script>
+    <!-- /ENM-I18N -->
+
 </body>
 
 </html>
